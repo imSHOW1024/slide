@@ -1,0 +1,41 @@
+'use strict';
+const $=s=>document.querySelector(s),slides=[...document.querySelectorAll('section')],music=$('#music');
+const flow={
+ 10:[{seconds:80,type:'none',label:'說明角色與任務'}],11:[{seconds:40,type:'none',label:'比較三案'}],
+ 12:[{seconds:10,type:'think',label:'先默想',title:'先想一想，還不要出手',text:'你最在意哪一方的利益？哪種製作方式能回應這個需要？',sub:'想好你選擇的方案，以及一個理由。'},
+ {seconds:50,type:'think',label:'一起表態',title:'現在一起用手勢表態',text:'1 根手指選 A、2 根選 B、3 根選 C。',sub:'也可以暫不表態，說明還需要什麼資訊。多數票不代表演員已同意。',vote:'1＝A　2＝B　3＝C'},
+ {seconds:60,type:'speak',label:'說明理由',title:'請一位同學說說理由',text:'你想保護誰？這個選擇的代價由誰承擔？',sub:'一位約 20 秒。其他同學聽一聽：你最在意的利益是否也被考慮？'}],
+ 13:[{seconds:60,type:'none',label:'看新資訊',title:'先理解這份擔心',text:'如果你是這位演員，能安心說「不」嗎？先想一想，還不要投票。',sub:'下一步邀請一位說理由；其他人也先想出自己的判斷。'},
+ {seconds:60,type:'speak',label:'第一位理由',title:'第一位：說出你的理由',text:'你最在意哪個問題？公司要怎麼做，才能讓演員安心拒絕？',sub:'一位約 20 秒。其他人聽一聽：你同意哪一點？還缺什麼條件？'},
+ {seconds:60,type:'speak',label:'第二位回應',title:'第二位：回應剛才的理由',text:'你同意或想補充哪一點？怎樣才能讓「自願」不只是一個簽名？',sub:'另一位約 20 秒。不必站在相反立場；選 A 的同學也可說何時願意重新考慮 B／C。'},
+ {seconds:60,type:'think',label:'再投票',title:'先想 10 秒，再一起表態',text:'維持或改選都可以。你願意採哪案？需要哪些條件？',sub:'主持人示意後一起表態。多數票不代表取得個別演員的同意。',vote:'1＝A　2＝B　3＝C'}],
+ 14:[{seconds:60,type:'none',label:'判斷邊界',title:'只看這份約定，可以直接用嗎？',text:'請先放下手，再依新提示表態：1＝可以直接用，2＝不可以。',sub:'暫不表態也可以。這不是前關的 A／B／C；此關沒有第 3 個選項。',vote:'1＝可以直接用　2＝不可以'},
+ {seconds:60,type:'speak',label:'下一步',title:'請一位同學說下一步',text:'你是製作人，現在會怎麼處理？為什麼？',sub:'一位約 30 秒。請把判斷轉成公司可以執行的行動。'},
+ {seconds:60,type:'speak',label:'追問代價',title:'接著請同一位：代價誰承擔？',text:'剛才的做法會帶來什麼成本、延遲或其他影響？應由誰負責？',sub:'沿著同一個行動追問，不換一題，也不替同學預設答案。'}],
+ 15:[{seconds:40,type:'think',label:'完成決策句',title:'全班先想出自己的決策句',text:'在心中填入選案、前提與替代做法。',sub:'維持原案或改選都可以，但要說明理由。'},
+ {seconds:40,type:'speak',label:'分享條件',title:'請一位同學分享',text:'用約 20 秒說出你的完整決策句。',sub:'其他同學比較：你的前提與剛才分享的有何不同？'},
+ {seconds:40,type:'none',label:'整理理由',title:'回看我們聽到的理由',text:'把利益、選擇與使用邊界連在一起。',sub:'接著用四種倫理觀點檢查，還需要補什麼保障。'}],
+ 16:[{seconds:90,type:'none',label:'四倫理回扣'}],17:[{seconds:60,type:'none',label:'小組決策'}],18:[{seconds:30,type:'none',label:'收束'}]
+};
+let page=0,step=0,remaining=0,running=false,deadline=0,started=false,completed=[];
+let audioEnabled=false,muted=false,duck=false,audioFailed=false,fadeFrame=0,soundEpoch=0;
+music.volume=0;const fmt=v=>String(Math.floor(v/60)).padStart(2,'0')+':'+String(Math.ceil(v)%60).padStart(2,'0');
+function active(){return flow[page]?.[step]||null}function round(){return page===14?3:page===13?2:page===12?1:0}function canPlayMusic(n,t){return n!==3&&t==='think'}
+function fade(target,ms,pauseAfter=false){cancelAnimationFrame(fadeFrame);const from=music.volume,t=performance.now();function tick(now){const f=Math.min(1,(now-t)/ms);music.volume=Math.max(0,Math.min(1,from+(target-from)*f));if(f<1)fadeFrame=requestAnimationFrame(tick);else if(pauseAfter)music.pause()}fadeFrame=requestAnimationFrame(tick)}
+function stopSound(immediate=false){soundEpoch++;cancelAnimationFrame(fadeFrame);if(immediate){music.pause();music.volume=0}else fade(0,350,true)}
+async function syncSound(){const epoch=++soundEpoch;if(!(running&&active()&&canPlayMusic(round(),active().type)&&audioEnabled&&!muted&&!audioFailed)){stopSound(active()?.type==='speak'||round()===3||!active());return}cancelAnimationFrame(fadeFrame);try{await music.play();if(epoch!==soundEpoch){music.pause();return}fade(duck?.06:.25,1000)}catch(e){if(epoch!==soundEpoch)return;audioFailed=true;stopSound(true);paint()}}
+function paint(){const st=active(),a=slides[page];$('#counter').textContent=String(page+1).padStart(2,'0')+' / 20';$('#prev').disabled=page===0&&step===0;$('#start').disabled=!st||remaining<=0;$('#reset').disabled=!st;$('#start').textContent=running?'暫停':'開始';const canAdvance=page<19&&(!st||started);$('#next').disabled=!canAdvance;$('#advance').disabled=!canAdvance;$('#advance').textContent=page===13&&step===2?'交流完成，開放投票':st&&step<flow[page].length-1?'本步完成，下一步':page===19?'參考資料':'下一幕';$('#mute').textContent=muted?'取消靜音 M':'靜音 M';$('#enable').textContent=audioEnabled?'音訊已啟用':'啟用音訊';$('#soundState').textContent=audioFailed?'本場靜音 · 音訊失敗':muted?'本場靜音':round()===3?'第三關 · 不播音樂':st?.type==='speak'?'發言中 · 音樂停播':!audioEnabled?'佔位音訊 · 未啟用':running&&st?.type==='think'?'佔位配樂播放中':'佔位音訊 · 就緒';$('.timebox').classList.toggle('hidden',!st);$('#clock').textContent=remaining<=0?'請收束':fmt(Math.ceil(remaining));$('#clock').className=remaining<=30?'warn':'';$('#stepLabel').textContent=st?st.label+' · '+st.seconds+' 秒':'';$('#budget').textContent=st?'本幕未用配時 '+fmt(Math.ceil(remaining+flow[page].slice(step+1).reduce((n,s)=>n+s.seconds,0))):'';
+ document.querySelectorAll('.tabs [data-phase]').forEach(x=>x.classList.toggle('selected',x.dataset.phase===a.dataset.phase));
+ if(a.querySelector('.steps'))a.querySelector('.steps').innerHTML=flow[page].map((s,i)=>'<span class="'+(i===step?'current':completed[i]?'done':'')+'">'+s.label+'</span>').join('');
+ if(st){for(const [sel,key] of [['.taskTitle','title'],['.taskText','text'],['.taskSub','sub']]){const e=a.querySelector(sel);if(e)e.textContent=st[key]||''}const v=a.querySelector('.vote'),lock=a.querySelector('.voteLock');if(v){v.hidden=!st.vote;v.textContent=st.vote||''}if(lock){lock.hidden=!!st.vote||page===14||page===12&&step===2;lock.textContent=page===13?'投票尚未開放 · 先聽完兩位交流':'先默想，主持人示意後再表態'}}}
+function pause(){if(running)remaining=Math.max(0,(deadline-performance.now())/1000);running=false;stopSound();paint()}
+function start(){if(!active()||remaining<=0)return;if(running){pause();return}started=true;running=true;deadline=performance.now()+remaining*1000;syncSound();paint()}
+function resetStep(){pause();remaining=active()?.seconds||0;started=false;paint()}
+function show(i){pause();page=Math.max(0,Math.min(slides.length-1,i));step=0;started=false;completed=[];remaining=active()?.seconds||0;slides.forEach((s,n)=>s.hidden=n!==page);stopSound(true);paint();history.replaceState(null,'','#S'+String(page+1).padStart(2,'0'))}
+function advance(){if(page===19||active()&&!started)return;if(active()&&step<flow[page].length-1){pause();completed[step]=true;step++;remaining=active().seconds;started=false;stopSound(true);paint()}else show(page+1)}
+function previous(){if(active()&&step>0){pause();step--;completed.fill(false,step);remaining=active().seconds;started=false;stopSound(true);paint()}else show(page-1)}
+function toggleMute(){muted=!muted;syncSound();paint()}
+function theme(){const light=document.documentElement.dataset.theme!=='light';document.documentElement.dataset.theme=light?'light':'dark';document.querySelectorAll('.word').forEach(x=>x.src='assets/word-'+(light?'light':'dark')+'.png');$('#theme').textContent=light?'深色':'淺色'}
+$('#enable').onclick=async()=>{try{cancelAnimationFrame(fadeFrame);music.volume=0;await music.play();music.pause();audioEnabled=true;audioFailed=false;await syncSound()}catch(e){audioFailed=true;audioEnabled=false}paint()};music.addEventListener('error',()=>{audioFailed=true;stopSound(true);paint()});$('#start').onclick=start;$('#reset').onclick=resetStep;$('#advance').onclick=advance;$('#prev').onclick=previous;$('#next').onclick=advance;$('#mute').onclick=toggleMute;$('#theme').onclick=theme;
+document.addEventListener('keydown',e=>{if(e.target.closest('button,input,a')&&[' ','Enter'].includes(e.key))return;if(['ArrowRight','ArrowDown','PageDown'].includes(e.key)){e.preventDefault();advance()}if(['ArrowLeft','ArrowUp','PageUp'].includes(e.key)){e.preventDefault();previous()}if(e.key===' '){e.preventDefault();start()}if(e.key.toLowerCase()==='m')toggleMute();if(e.key.toLowerCase()==='d'){duck=!duck;syncSound()}if(e.key.toLowerCase()==='l')theme();if(e.key.toLowerCase()==='f'){if(!document.fullscreenElement)document.documentElement.requestFullscreen().catch(()=>{});else document.exitFullscreen()}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});setInterval(()=>{if(!running)return;remaining=Math.max(0,(deadline-performance.now())/1000);if(remaining<=0){running=false;soundEpoch++;fade(0,1800,true)}paint()},100);function resize(){document.documentElement.style.setProperty('--scale',Math.min(innerWidth/1280,innerHeight/720))}addEventListener('resize',resize);resize();const target=Number(location.hash.replace('#S',''));show(Number.isFinite(target)&&target>0?target-1:0);
