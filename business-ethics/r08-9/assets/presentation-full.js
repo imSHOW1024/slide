@@ -76,6 +76,9 @@ style.textContent=`
 #timing{left:43%}
 .full-live .bar #subtitles[aria-pressed=true]{color:var(--accent);border-color:currentColor;background:var(--soft)}
 #verse{margin:12px 0 0;text-align:center;color:var(--fg);font-size:30px;font-weight:600;line-height:52px;letter-spacing:1px;white-space:nowrap}
+#verse span{display:inline-block;position:relative;vertical-align:top}
+#verse span::after{content:attr(data-char);position:absolute;inset:0;color:#ffd473;clip-path:inset(0 var(--remain,100%) 0 0)}
+html[data-theme="light"] #verse span::after{color:#935000}
 #verse:empty{display:none}
 .deck:has(#status88:not(:empty)) #verse{visibility:hidden}
 `;
@@ -140,19 +143,44 @@ subtitles.textContent='字幕';
 subtitles.setAttribute('aria-pressed','true');
 subtitles.title='顯示或隱藏心經字幕';
 preview.before(subtitles);
+let verseFrame=0;
 function syncVerse(){
  const t=music.currentTime;
  const cue=stage && subtitles.getAttribute('aria-pressed')==='true'
   && window.sutraCues?.find(([start,end])=>start<=t && t<end);
- const line=cue ? cue[2] : '';
- if(verse.textContent!==line)verse.textContent=line;
+ if(!cue){if(verse.firstChild)verse.replaceChildren();return}
+ const [,end,line,starts]=cue;
+ if(verse.textContent!==line){
+  const glyphs=[];
+  for(const char of line){
+   if(!/\p{Script=Han}/u.test(char)){glyphs.push(document.createTextNode(char));continue}
+   const span=document.createElement('span');
+   span.textContent=char;
+   glyphs.push(span);
+  }
+  for(const span of glyphs)if(span.dataset)span.dataset.char=span.textContent;
+  verse.replaceChildren(...glyphs);
+ }
+ if(!starts)return;
+ starts.forEach((start,i)=>{
+  const duration=Math.min(.48,(starts[i+1]??end)-start);
+  const remain=Math.max(0,Math.min(1,1-(t-start)/duration))*100+'%';
+  const style=verse.children[i].style;
+  if(style.getPropertyValue('--remain')!==remain)style.setProperty('--remain',remain);
+ });
 }
+function drawVerse(){
+ cancelAnimationFrame(verseFrame);
+ syncVerse();
+ if(!music.paused && !music.ended && stage)verseFrame=requestAnimationFrame(drawVerse);
+}
+music.addEventListener('playing',drawVerse);
 subtitles.onclick=()=>{
  subtitles.setAttribute('aria-pressed',String(subtitles.getAttribute('aria-pressed')!=='true'));
  syncVerse();
 };
 music.addEventListener('seeked',syncVerse);
-music.addEventListener('pause',syncVerse);
+music.addEventListener('pause',drawVerse);
 function stopMusic(){
  verse.textContent='';
  music.pause();
@@ -173,7 +201,7 @@ function toggle(){
  if(!stage)return;
  if(bar.hidden)fold(false);
  if(deadline){
-  paint();deadline=0;music.pause();
+  paint();deadline=0;music.pause();drawVerse();
  }else{
   enableBell().then(ok=>{if(!ok)warn()});
   if(!left)left=stage[0]*1000;
