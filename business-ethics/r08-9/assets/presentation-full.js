@@ -104,8 +104,8 @@ async function enableBell(){
   return audio.state==='running';
  }catch{return false}
 }
-function warn(){
- const status=$('#status88');status.textContent='無法播放鈴聲，請看倒數提示。';
+function warn(message='無法播放鈴聲，請看倒數提示。'){
+ const status=$('#status88');status.textContent=message;
  clearTimeout(notice);notice=setTimeout(()=>status.textContent='',3500)
 }
 function ring(){
@@ -123,9 +123,17 @@ function ring(){
  }catch{warn()}
 }
 preview.onclick=async()=>{if(await enableBell())ring();else warn()};
+const music=new Audio();
+music.preload='none';
+music.volume=0.2;
+music.src=new URL('timer.mp3',folder).href;
+function stopMusic(){
+ music.pause();
+ if(music.currentTime)music.currentTime=0;
+}
 function paint(){
  if(!stage)return;
- if(deadline){left=Math.max(0,deadline-performance.now());if(!left){deadline=0;ring()}}
+ if(deadline){left=Math.max(0,deadline-performance.now());if(!left){deadline=0;stopMusic();ring()}}
  const sec=Math.ceil(left/1000),tag=deadline?'pause':!left?'again':left<stage[0]*1000?'resume':'start';
  const clock=String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0');
  if($('#digits').textContent!==clock)$('#digits').textContent=clock;
@@ -133,8 +141,22 @@ function paint(){
  $('#timing').classList.toggle('soon',sec<=10);
  if(mode!==tag){mode=tag;$('#stage').textContent=left?stage[1]:'時間到';label($('#toggleTime'),deadline?'Pause':'Play',({pause:'暫停',again:'再開始',start:'開始',resume:'繼續'})[tag],'T')}
 }
-function reset(){deadline=0;left=stage?stage[0]*1000:0;$('#timing').hidden=!stage;$('#timeTrack').style.width='0';mode='';paint()}
-function toggle(){if(!stage)return;if(bar.hidden)fold(false);if(deadline){paint();deadline=0}else{enableBell().then(ok=>{if(!ok)warn()});if(!left)left=stage[0]*1000;deadline=performance.now()+left}paint()}
+function reset(){stopMusic();deadline=0;left=stage?stage[0]*1000:0;$('#timing').hidden=!stage;$('#timeTrack').style.width='0';mode='';paint()}
+function toggle(){
+ if(!stage)return;
+ if(bar.hidden)fold(false);
+ if(deadline){
+  paint();deadline=0;music.pause();
+ }else{
+  enableBell().then(ok=>{if(!ok)warn()});
+  if(!left)left=stage[0]*1000;
+  deadline=performance.now()+left;
+  music.play().catch(error=>{
+   if(deadline && error.name!=='AbortError')warn('背景音樂無法播放，倒數照常進行。');
+  });
+ }
+ paint()
+}
 $('#toggleTime').onclick=toggle;$('#resetTime').onclick=reset;
 setInterval(()=>{if(deadline)paint()},125);
 function fold(hidden){
