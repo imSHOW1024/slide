@@ -72,7 +72,12 @@ style.textContent=`
 #timeTrack{height:3px;position:absolute;top:0;left:0;background:var(--accent);width:0;pointer-events:none}
 #timing.soon ~ #timeTrack{background:var(--gold)}
 #status88{position:absolute;right:32px;bottom:80px;max-width:620px;background:var(--card);color:var(--fg);padding:12px 18px;border-radius:12px;z-index:8}
-#status88:empty{display:none}
+#status88:empty,#subtitles[hidden]{display:none!important}
+#timing{left:43%}
+.full-live .bar #subtitles[aria-pressed=true]{color:var(--accent);border-color:currentColor;background:var(--soft)}
+#verse{margin:12px 0 0;text-align:center;color:var(--fg);font-size:30px;font-weight:600;line-height:52px;letter-spacing:1px;white-space:nowrap}
+#verse:empty{display:none}
+.deck:has(#status88:not(:empty)) #verse{visibility:hidden}
 `;
 document.head.append(style);
 const icon=name=>{const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
@@ -127,13 +132,35 @@ const music=new Audio();
 music.preload='none';
 music.volume=0.2;
 music.src=new URL('timer.mp3',folder).href;
+const verse=document.createElement('div');
+verse.id='verse';
+const subtitles=document.createElement('button');
+subtitles.id='subtitles';
+subtitles.textContent='字幕';
+subtitles.setAttribute('aria-pressed','true');
+subtitles.title='顯示或隱藏心經字幕';
+preview.before(subtitles);
+function syncVerse(){
+ const t=music.currentTime;
+ const cue=stage && subtitles.getAttribute('aria-pressed')==='true'
+  && window.sutraCues?.find(([start,end])=>start<=t && t<end);
+ const line=cue ? cue[2] : '';
+ if(verse.textContent!==line)verse.textContent=line;
+}
+subtitles.onclick=()=>{
+ subtitles.setAttribute('aria-pressed',String(subtitles.getAttribute('aria-pressed')!=='true'));
+ syncVerse();
+};
+music.addEventListener('seeked',syncVerse);
+music.addEventListener('pause',syncVerse);
 function stopMusic(){
+ verse.textContent='';
  music.pause();
  if(music.currentTime)music.currentTime=0;
 }
 function paint(){
  if(!stage)return;
- if(deadline){left=Math.max(0,deadline-performance.now());if(!left){deadline=0;stopMusic();ring()}}
+ if(deadline){syncVerse();left=Math.max(0,deadline-performance.now());if(!left){deadline=0;stopMusic();ring()}}
  const sec=Math.ceil(left/1000),tag=deadline?'pause':!left?'again':left<stage[0]*1000?'resume':'start';
  const clock=String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0');
  if($('#digits').textContent!==clock)$('#digits').textContent=clock;
@@ -173,7 +200,11 @@ function show(i){
  const next=Math.min(slides.length-1,Math.max(0,i));
  if(page===next)return;
  const was=stage;page=next;stage=times[slides[page].id]||null;reset();
- if(stage)fold(false);else if(was)fold(isFull());
+ subtitles.hidden=!stage;
+ if(stage){
+  slides[page].querySelector('.activity').after(verse);
+  fold(false);
+ }else if(was){verse.remove();fold(isFull())}
  slides.forEach((s,n)=>s.hidden=n!==page);
  tabs.forEach(t=>t.classList.toggle('selected',t.dataset.phase===slides[page].dataset.phase));
  $('#counter').textContent=String(page+1).padStart(2,'0')+' / '+slides.length;
