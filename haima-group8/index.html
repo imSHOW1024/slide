@@ -737,6 +737,13 @@ body.pastel{background:radial-gradient(ellipse at 60% -30%,var(--paper),transpar
 #pace-box kbd{display:inline-block;font-size:13px;line-height:19px}
 @media(max-width:1360px){.cluster+.cluster{padding-left:9px}#toolbar button{padding:0 6px}#toolbar{padding:0 10px}.cluster{gap:4px}}
 @media(max-width:1240px){#toolbar kbd,.brand span{display:none}}
+#p8 [data-step="0"][data-motion="fade-in"].is-shown{transition-duration:304ms}
+#p8 .supply-break{color:#ff887a}
+.pastel #p8 .supply-break{color:#cc1741}
+.pastel #p8 .supply-break rect{fill:var(--paper)}
+#p8 .supply-break.is-shown{transition-duration:145ms}
+#p8 [data-item="25-label"].is-shown{transition-duration:245ms}
+#p11 [data-step="0"][data-draw].is-shown{transition-timing-function:var(--ease-in-out-quart)}
 #p8 path.leg.is-shown{transition-duration:var(--leg);transition-timing-function:var(--ease-in-out-quart)}
 </style><style>
 #p20 [data-item="11"].is-shown{transition-duration:1930ms;transition-timing-function:var(--ease-in-out-quart)}
@@ -748,6 +755,95 @@ body.pastel{background:radial-gradient(ellipse at 60% -30%,var(--paper),transpar
 #cue .hold{display:inline-block;color:var(--live);font-size:13px;margin-left:.6em}
 #flow span.now{color:var(--live)}
 #p21 [data-item^="3-"].wiper.is-shown{transition-duration:860ms;transition-timing-function:var(--ease-in-out-quart)}
+</style><style>
+body{--book-w:clamp(750px,66vw,1100px)}
+@media screen{
+ body.read-case{--rail:calc(var(--book-w) + 3 * var(--gap))}
+ .read-case .esm-viewport{left:var(--gap)}
+ .read-case #notes,.read-case #launcher{visibility:hidden}
+ .read-case #toolbar button:not(#case-button){opacity:.45}
+ .read-case #toolbar button:disabled{opacity:.25}
+}
+#case-reader{position:fixed;z-index:6;top:var(--top);right:var(--gap);bottom:var(--gap);width:var(--book-w);display:flex;flex-direction:column;overflow:hidden;border-radius:17px;background:var(--paper,#fffcf8);color:var(--ink);box-shadow:0 10px 32px #23192a24;border:1px solid #ffffffba;font:14px/1.4 var(--type-ui,var(--esm-font-sans));--wash:color-mix(in srgb,var(--live) 9%,white);--line:color-mix(in srgb,var(--ink) 14%,transparent)}
+.folded #case-reader{top:var(--gap)}
+#case-reader *{box-sizing:border-box}
+#case-reader :is(button,select){display:inline-flex;align-items:center;justify-content:center;gap:5px;font:inherit;font-weight:600;color:inherit;border:1px solid var(--line);border-radius:8px;background:#fffe;min-height:32px;padding:0 9px;white-space:nowrap;cursor:pointer}
+#case-reader button:disabled{cursor:default}
+#case-reader button:hover:enabled,#case-reader button[aria-expanded=true]{color:var(--live);background:var(--wash)}
+#case-reader :focus-visible{outline:2px solid var(--live);outline-offset:-2px}
+#case-reader header,#case-picker,#case-cites,#case-links{display:flex;align-items:center;gap:6px}
+#case-reader header{padding:11px 12px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+#case-heading{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-inline:5px;font-size:15px}
+#case-reader #case-back,#case-reader #case-origin:hover{background:var(--ink);color:white}
+#case-reader #case-back:hover{background:var(--live)}
+#case-reader #case-origin{color:var(--live)}
+#case-picker{gap:0;border-radius:8px;border:1px solid var(--line);overflow:hidden}
+#case-picker button{font:22px/1 system-ui;width:30px}
+#case-picker :is(button,select){border:0;border-radius:0;min-height:30px;padding:0 5px}
+#case-body{display:flex;flex:1;min-height:0;position:relative}
+#case-toc,#case-scroll{overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;overflow-anchor:none}
+#case-toc{width:clamp(182px,14vw,215px);flex:none;border-right:1px solid var(--line);padding:4px 9px 16px;position:relative;background:#ffffffad}
+#case-toc h3{margin:14px 9px 5px;font-size:13px;letter-spacing:.06em;color:var(--live)}
+#case-toc button{display:flex;justify-content:flex-start;gap:9px;font-weight:500;background:none;border:0;width:100%;padding:9px 8px;line-height:1.4;text-align:left;white-space:normal}
+#case-toc b{font:600 12px/1.3 system-ui;color:var(--live)}
+#case-toc button[aria-current=page]{background:var(--wash);font-weight:700;box-shadow:inset 3px 0 var(--live)}
+#case-book{display:flex;flex-direction:column;flex:1;min-width:0}
+#case-cites{flex-wrap:wrap;padding:9px 14px;gap:5px 10px;border-bottom:1px solid var(--line);font-size:13px}
+#case-cites strong{color:var(--live)}
+#case-cites span{line-height:1.5}
+#case-links{flex-wrap:wrap;gap:4px}
+#case-links button{min-height:26px;padding:0 7px;border-radius:6px;font-size:13px}
+#case-links button[aria-current=true]{background:var(--live);color:white}
+#case-scroll{flex:1;background:color-mix(in srgb,var(--ink) 10%,#faf9f8);position:relative;scroll-behavior:auto;touch-action:pan-x pan-y pinch-zoom}
+#case-stack{position:relative;padding:12px 0;min-width:100%}
+#case-stack figure{margin:0;position:relative;box-shadow:0 2px 7px #210d251f;background:white}
+#case-stack figure+figure{margin-top:13px}
+#case-stack img{width:100%;height:auto;display:block;max-width:none}
+#case-stack figure::after{content:"";position:absolute;top:var(--from);height:var(--extent,0);left:9%;right:9%;border-left:4px solid var(--live);background:color-mix(in srgb,var(--live) 6%,transparent);pointer-events:none}
+@media(max-width:1400px){#toolbar .cluster+.cluster{padding-left:7px}#toolbar button{padding:0 6px}#toolbar .cluster{gap:3px}}
+@media(max-width:1280px){#toolbar .brand span,#toolbar kbd:not(#case-button kbd){display:none}}
+@media(max-width:1100px){#toolbar .brand,#toolbar .speakers span,#practice span{display:none}#toolbar button{padding:0 5px}}
+@media(max-width:960px){
+ body{--book-w:calc(100vw - 2 * var(--gap))}
+ #case-toc{position:absolute;inset:0 auto 0 0;z-index:2;width:218px;box-shadow:6px 0 16px #23192a26;background:var(--paper,#fffcf8)}
+ #toolbar{overflow-x:auto}
+ #case-button{position:sticky;right:0;background:var(--paper,#fffcf8);z-index:1}
+}
+@media(max-width:740px){
+ #case-heading{display:none}
+ #case-reader header{padding:7px;gap:5px;justify-content:space-between}
+ #case-reader header :is(button,select){padding:0 6px}
+ #case-cites{padding:6px 9px}
+ #case-button kbd{display:none}
+}
+@media(max-width:560px){
+ #case-back{order:0}#case-menu{order:1}#case-origin{order:2}#case-picker{order:3}#case-zoom{order:4}
+ #case-picker{margin-right:auto}#case-reader header{display:grid;grid-template-columns:auto 1fr auto}
+ #case-reader #case-picker{grid-column:1/3}#case-zoom{grid-column:3}
+ #case-reader header #case-menu{justify-self:start}
+}
+@media(max-height:490px){#case-reader header{padding:4px 7px}#case-cites{padding:3px 8px}}
+@media print{#case-reader{display:none!important}}
+#case-credit{display:flex;align-items:center;flex-wrap:wrap;gap:4px;justify-content:space-between;padding:6px 14px;background:#ffffffab;font-size:12px}
+#case-credit a{font-weight:700;color:var(--live);text-underline-offset:3px}
+#case-stack iframe{width:100%;aspect-ratio:513/720;display:block;border:0;pointer-events:none}
+#case-stack:has(iframe){padding:0}
+@media(max-width:960px){
+ #toolbar .cluster:has(#case-button){display:contents}
+ #toolbar #case-button{order:-1;left:0;right:auto;box-shadow:0 0 0 3px var(--paper,#fffcf8)}
+ #toolbar #case-button:hover{background:var(--ink);color:white}
+ .read-case .esm-viewport{visibility:hidden}
+}
+#case-stack.marked::after{content:"";position:absolute;pointer-events:none;left:11.6%;right:11.6%;top:calc(4px + (100% - 36px)*var(--first));height:calc((100% - 36px)*var(--lines));border-left:4px solid var(--live);background:color-mix(in srgb,var(--live) 7%,transparent)}
+@media(max-width:480px){
+ #case-credit{font-size:11px;padding:4px 9px}
+ #case-reader header{font-size:13px}
+ #case-reader #case-picker select{max-width:119px}
+}
+@media(max-height:425px) and (orientation:landscape){
+ #case-reader{bottom:0;right:0;width:100vw;border-radius:0}
+ #case-credit{padding:2px 10px}
+}
 </style></head><body class="pastel" data-theme="F"><div class="esm-viewport"><main class="esm-stage" id="stage"><section id="p1" class="slide artboard reverse" data-part="A" aria-label="第 1 頁　如果是你，會買下這家快倒的工廠嗎？" data-max-step="0"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" data-page="1" font-family="Noto Sans TC">
   <defs>
     <linearGradient id="p1g" x1="0" y1="0" x2="0" y2="1">
@@ -1041,16 +1137,25 @@ body.pastel{background:radial-gradient(ellipse at 60% -30%,var(--paper),transpar
 <g data-step="0" style="--wait:0ms" data-motion="fade-in" data-item="3"><g data-dim="1" style="--after:0ms"><path d="M120 260H1160" stroke="#FAF5EE" stroke-opacity=".3" stroke-width="2"/>
 </g></g><g fill="#301E35" stroke="#EEB6AE" stroke-width="2" stroke-opacity=".6"><g data-step="0" style="--wait:0ms" data-motion="fade-in" data-item="4"><g data-dim="1" style="--after:0ms"><circle cx="120" cy="260" r="9"/></g></g><g data-step="0" style="--wait:0ms" data-motion="fade-in" data-item="5"><g data-dim="1" style="--after:0ms"><circle cx="351" cy="260" r="9"/></g></g><g data-step="0" style="--wait:0ms" data-motion="fade-in" data-item="6"><g data-dim="1" style="--after:0ms"><circle cx="582" cy="260" r="9"/></g></g><g data-step="0" style="--wait:0ms" data-motion="fade-in" data-item="7"><g data-dim="1" style="--after:0ms"><circle cx="929" cy="260" r="9"/></g></g><g data-step="0" style="--wait:0ms" data-motion="fade-in" data-item="8"><g data-dim="1" style="--after:0ms"><circle cx="1160" cy="260" r="9"/></g></g></g>
 <g>
-<g data-dim="1" style="--after:0ms"><path class="leg" d="M120 260Q235 170 351 260" fill="none" stroke="#C34C40" stroke-width="3" data-step="0" style="--wait:3540ms;--leg:560ms" data-draw="" data-item="9-0"/>
-<path class="leg" d="M351 260Q466 170 582 260" fill="none" stroke="#C34C40" stroke-width="3" data-step="0" style="--wait:5150ms;--leg:1050ms" data-draw="" data-item="9-1"/>
-<path class="leg" d="M582 260Q755 150 929 260" fill="none" stroke="#C34C40" stroke-width="3" data-step="0" style="--wait:7130ms;--leg:990ms" data-draw="" data-item="9-2"/>
-<path class="leg" d="M929 260Q1044 170 1160 260" fill="none" stroke="#C34C40" stroke-width="3" data-step="0" style="--wait:8690ms;--leg:600ms" data-draw="" data-item="9-3"/>
-</g><g fill="#C34C40"><g data-step="0" style="--wait:3170ms" data-motion="fade-in" data-item="10"><g data-dim="1" style="--after:0ms"><circle cx="120" cy="260" r="12"/></g></g><g data-step="0" style="--wait:4100ms" data-motion="fade-in" data-item="11"><g data-dim="1" style="--after:0ms"><circle cx="351" cy="260" r="12"/></g></g><g data-step="0" style="--wait:6200ms" data-motion="fade-in" data-item="12"><g data-dim="1" style="--after:0ms"><circle cx="582" cy="260" r="12"/></g></g><g data-step="0" style="--wait:8120ms" data-motion="fade-in" data-item="13"><g data-dim="1" style="--after:0ms"><circle cx="929" cy="260" r="12"/></g></g><g data-step="0" style="--wait:9290ms" data-motion="fade-in" data-item="14"><g data-dim="1" style="--after:0ms"><circle cx="1160" cy="260" r="12"/></g></g></g>
-<g font-size="26" fill="#FAF5EE" text-anchor="middle"><g data-step="0" style="--wait:3170ms" data-motion="fade-in" data-item="15"><g data-dim="1" style="--after:0ms"><text data-font-role="chart" x="120" y="305">市場部</text></g></g><g data-step="0" style="--wait:4100ms" data-motion="fade-in" data-item="16"><g data-dim="1" style="--after:0ms"><text data-font-role="chart" x="351" y="305">生產部</text></g></g><g data-step="0" style="--wait:6200ms" data-motion="fade-in" data-item="17"><g data-dim="1" style="--after:0ms"><text data-font-role="chart" x="582" y="305">採購部</text></g></g><g data-step="0" style="--wait:8120ms" data-motion="fade-in" data-item="18"><g data-dim="1" style="--after:0ms"><text data-font-role="chart" x="929" y="305">生產部</text></g></g><g data-step="0" style="--wait:9290ms" data-motion="fade-in" data-item="19"><g data-dim="1" style="--after:0ms"><text data-font-role="chart" x="1160" y="305">倉儲物流</text></g></g></g>
-<g font-size="22" fill="#EEB6AE" text-anchor="middle"><g data-step="0" style="--wait:3170ms" data-motion="fade-in" data-item="20"><g data-dim="1" style="--after:0ms"><text data-font-role="chart" x="120" y="338">接單</text></g></g><g data-step="0" style="--wait:4100ms" data-motion="fade-in" data-item="21"><g data-dim="1" style="--after:0ms"><text data-font-role="chart" x="351" y="338">提用料需求</text></g></g><g data-step="0" style="--wait:6200ms" data-motion="fade-in" data-item="22"><g data-dim="1" style="--after:0ms"><text data-font-role="chart" x="582" y="338">備料</text></g></g><g data-step="0" style="--wait:8120ms" data-motion="fade-in" data-item="23"><g data-dim="1" style="--after:0ms"><text data-font-role="chart" x="929" y="338">開工</text></g></g><g data-step="0" style="--wait:9290ms" data-motion="fade-in" data-item="24"><g data-dim="1" style="--after:0ms"><text data-font-role="chart" x="1160" y="338">出貨</text></g></g></g>
+<g data-dim="1" style="--after:0ms"><path class="leg" d="M120 260Q235 170 351 260" fill="none" stroke="#C34C40" stroke-width="3" data-step="0" style="--wait:2832ms;--leg:448ms" data-draw="" data-item="9-0"/>
+<path class="leg" d="M351 260Q466 170 582 260" fill="none" stroke="#C34C40" stroke-width="3" data-step="0" style="--wait:4120ms;--leg:840ms" data-draw="" data-item="9-1"/>
+<path class="leg" d="M582 260Q755 150 929 260" fill="none" stroke="#C34C40" stroke-width="3" data-step="0" style="--wait:5704ms;--leg:792ms" data-draw="" data-item="9-2"/>
+<path class="leg" d="M929 260Q1044 170 1160 260" fill="none" stroke="#C34C40" stroke-width="3" data-step="0" style="--wait:6952ms;--leg:480ms" data-draw="" data-item="9-3"/>
+</g><g fill="#C34C40"><g data-step="0" style="--wait:2536ms" data-motion="fade-in" data-item="10"><g data-dim="1" style="--after:0ms"><circle cx="120" cy="260" r="12"/></g></g><g data-step="0" style="--wait:3280ms" data-motion="fade-in" data-item="11"><g data-dim="1" style="--after:0ms"><circle cx="351" cy="260" r="12"/></g></g><g data-step="0" style="--wait:4960ms" data-motion="fade-in" data-item="12"><g data-dim="1" style="--after:0ms"><circle cx="582" cy="260" r="12"/></g></g><g data-step="0" style="--wait:6496ms" data-motion="fade-in" data-item="13"><g data-dim="1" style="--after:0ms"><circle cx="929" cy="260" r="12"/></g></g><g data-step="0" style="--wait:7432ms" data-motion="fade-in" data-item="14"><g data-dim="1" style="--after:0ms"><circle cx="1160" cy="260" r="12"/></g></g></g>
+<g font-size="26" fill="#FAF5EE" text-anchor="middle"><g data-step="0" style="--wait:2536ms" data-motion="fade-in" data-item="15"><g data-dim="1" style="--after:0ms"><text data-font-role="chart" x="120" y="305">市場部</text></g></g><g data-step="0" style="--wait:3280ms" data-motion="fade-in" data-item="16"><g data-dim="1" style="--after:0ms"><text data-font-role="chart" x="351" y="305">生產部</text></g></g><g data-step="0" style="--wait:4960ms" data-motion="fade-in" data-item="17"><g data-dim="1" style="--after:0ms"><text data-font-role="chart" x="582" y="305">採購部</text></g></g><g data-step="0" style="--wait:6496ms" data-motion="fade-in" data-item="18"><g data-dim="1" style="--after:0ms"><text data-font-role="chart" x="929" y="305">生產部</text></g></g><g data-step="0" style="--wait:7432ms" data-motion="fade-in" data-item="19"><g data-dim="1" style="--after:0ms"><text data-font-role="chart" x="1160" y="305">倉儲物流</text></g></g></g>
+<g font-size="22" fill="#EEB6AE" text-anchor="middle"><g data-step="0" style="--wait:2536ms" data-motion="fade-in" data-item="20"><g data-dim="1" style="--after:0ms"><text data-font-role="chart" x="120" y="338">接單</text></g></g><g data-step="0" style="--wait:3280ms" data-motion="fade-in" data-item="21"><g data-dim="1" style="--after:0ms"><text data-font-role="chart" x="351" y="338">提用料需求</text></g></g><g data-step="0" style="--wait:4960ms" data-motion="fade-in" data-item="22"><g data-dim="1" style="--after:0ms"><text data-font-role="chart" x="582" y="338">備料</text></g></g><g data-step="0" style="--wait:6496ms" data-motion="fade-in" data-item="23"><g data-dim="1" style="--after:0ms"><text data-font-role="chart" x="929" y="338">開工</text></g></g><g data-step="0" style="--wait:7432ms" data-motion="fade-in" data-item="24"><g data-dim="1" style="--after:0ms"><text data-font-role="chart" x="1160" y="338">出貨</text></g></g></g>
 </g>
 <g>
-<path d="M458 244L474 256L460 266L476 278" fill="none" stroke="#C34C40" stroke-width="4" data-step="1" style="--wait:0ms" data-draw="" data-item="25"/>
+<g data-step="1" data-item="25" data-motion="fade-in" style="--wait:0ms" class="supply-break">
+  <rect x="428" y="196" width="78" height="72" fill="#301E35"/>
+  <path d="M351 260Q390 229 428 220 M506 220Q545 230 582 260" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>
+  <path d="M428 203l-12-10 M429 238l-13 9 M506 203l12-10 M505 238l13 9" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+  <path d="M480 168L438 228H463L450 273L496 210H471Z" fill="currentColor"/>
+</g>
+<g data-step="1" data-item="25-label" data-motion="fade-in" style="--wait:135ms">
+  <rect x="408" y="279" width="118" height="39" rx="7" fill="#B71940"/>
+  <text data-font-role="chart" x="467" y="308" font-size="25" font-weight="700" fill="white" text-anchor="middle">供料不順</text>
+</g>
 <g data-step="1" style="--wait:400ms" data-motion="fade-in" data-item="26"><path d="M60 400V476" stroke="#C34C40" stroke-width="4"/>
 </g><g data-step="1" style="--wait:400ms" data-motion="fade-in" data-item="27"><text data-font-role="body" x="80" y="420" font-size="22" fill="#EEB6AE">生產部說</text>
 </g><g data-step="1" style="--wait:400ms" data-motion="fade-in" data-item="28"><text data-font-role="body" x="80" y="468" font-size="32" fill="#FAF5EE">採購反應慢，材料沒備齊。</text>
@@ -1143,11 +1248,11 @@ body.pastel{background:radial-gradient(ellipse at 60% -30%,var(--paper),transpar
 <g>
 <text data-font-role="body" x="445" y="172" font-size="22" fill="#301E35">謝董想同時做三件事</text>
 <path d="M312 380C380 380 370 212 432 212" fill="none" stroke="#458681" stroke-width="3" data-step="0" style="--wait:0ms" data-draw="" data-item="11"/>
-<path d="M312 380C385 380 380 277 432 277" fill="none" stroke="#C34C40" stroke-width="3" data-step="0" style="--wait:0ms" data-draw="" data-item="12-0"/>
-<path d="M312 380C390 380 390 342 432 342" fill="none" stroke="#C34C40" stroke-width="3" data-step="0" style="--wait:0ms" data-draw="" data-item="12-1"/>
-<g data-step="0" style="--wait:520ms" data-motion="fade-in" data-item="13"><circle cx="432" cy="212" r="5" fill="#458681"/></g><g data-step="0" style="--wait:520ms" data-motion="fade-in" data-item="14"><circle cx="432" cy="277" r="5" fill="#C34C40"/></g><g data-step="0" style="--wait:520ms" data-motion="fade-in" data-item="15"><circle cx="432" cy="342" r="5" fill="#C34C40"/>
+<path d="M312 380C385 380 380 277 432 277" fill="none" stroke="#C34C40" stroke-width="3" data-step="0" style="--wait:1080ms" data-draw="" data-item="12-0"/>
+<path d="M312 380C390 380 390 342 432 342" fill="none" stroke="#C34C40" stroke-width="3" data-step="0" style="--wait:2160ms" data-draw="" data-item="12-1"/>
+<g data-step="0" style="--wait:520ms" data-motion="fade-in" data-item="13"><circle cx="432" cy="212" r="5" fill="#458681"/></g><g data-step="0" style="--wait:1600ms" data-motion="fade-in" data-item="14"><circle cx="432" cy="277" r="5" fill="#C34C40"/></g><g data-step="0" style="--wait:2680ms" data-motion="fade-in" data-item="15"><circle cx="432" cy="342" r="5" fill="#C34C40"/>
 </g><g data-step="0" style="--wait:520ms" data-motion="fade-in" data-item="16"><text data-font-role="chart" x="445" y="222" font-size="30" fill="#458681">繼續接代工單</text>
-</g><g font-size="30" fill="#C34C40"><g data-step="0" style="--wait:520ms" data-motion="fade-in" data-item="17"><text data-font-role="chart" x="445" y="287">研發天然產品</text></g><g data-step="0" style="--wait:520ms" data-motion="fade-in" data-item="18"><text data-font-role="chart" x="445" y="352">做自有品牌</text></g></g>
+</g><g font-size="30" fill="#C34C40"><g data-step="0" style="--wait:1600ms" data-motion="fade-in" data-item="17"><text data-font-role="chart" x="445" y="287">研發天然產品</text></g><g data-step="0" style="--wait:2680ms" data-motion="fade-in" data-item="18"><text data-font-role="chart" x="445" y="352">做自有品牌</text></g></g>
 </g>
 <g>
 <g data-step="1" style="--wait:0ms" data-motion="fade-in" data-item="19"><g data-dim="2" style="--after:0ms"><path d="M445 405H505" stroke="#458681" stroke-width="4"/>
@@ -1647,6 +1752,7 @@ body.pastel{background:radial-gradient(ellipse at 60% -30%,var(--paper),transpar
  <button id="pace" data-action="pace" aria-haspopup="dialog" aria-controls="pace-box" title="動態速度　[ 減速　] 加速"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.8 18a9.5 9.5 0 1 1 16.4 0M12 5v2M5.5 9l1.6 1M18.5 9l-1.6 1M12 15l3.2-4.6"/><circle cx="12" cy="15" r="1.6"/></svg><span>0.50×</span></button>
  <button data-action="replay" title="重播本頁　R"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11a8 8 0 1 1 2 7M4 4v7h7"/></svg><kbd>R</kbd></button>
  <button id="expand" data-action="expand" title="全展／逐步　A"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 7 9-4 9 4-9 4zM3 12l9 4 9-4M3 17l9 4 9-4"/></svg><kbd>A</kbd></button>
+ <button id="case-button" aria-expanded="false" aria-controls="case-reader" title="個案原文　L"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M12 6Q7 3 2 5V19Q7 17 12 20Q17 17 22 19V5Q17 3 12 6V20"/></svg><span>原文</span><kbd>L</kbd></button>
  <button id="practice" data-action="notes" title="講稿練習　N" aria-expanded="false" aria-controls="notes"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v14l-4 4H5Z"/><path d="M15 21v-4h4M8 7h8M8 11h8M8 15h3"/></svg><span>講稿</span><kbd>N</kbd></button>
  </div>
  <div class="cluster">
@@ -1658,6 +1764,27 @@ body.pastel{background:radial-gradient(ellipse at 60% -30%,var(--paper),transpar
 </nav>
 <button id="launcher" title="展開工具列　H" hidden><svg width="20" height="20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="1.5"/><path d="M3 10h18M7 7h.01M11 7h.01M15 7h.01"/></svg><kbd>H</kbd></button>
 <div id="tip" role="tooltip" hidden></div>
+<aside id="case-reader" aria-label="個案原文" hidden>
+ <header>
+  <button id="case-back" title="返回簡報（L 或 Esc）">↩ 返回簡報</button>
+  <button id="case-menu" aria-controls="case-toc" aria-expanded="true"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="1.5" y="2.5" width="17" height="15" rx="2"/><path d="M7 3v14"/></svg>目錄</button>
+  <strong id="case-heading"></strong>
+  <div id="case-picker">
+   <button id="case-prev" aria-label="上一原頁">‹</button>
+   <select id="case-page" aria-label="選擇原頁"></select>
+   <button id="case-next" aria-label="下一原頁">›</button>
+  </div>
+  <select id="case-zoom" aria-label="原文縮放"><option value="fit">適應寬度</option><option value="100">100%</option><option value="125">125%</option><option value="150">150%</option><option value="200">200%</option></select>
+  <button id="case-origin">本頁出處</button>
+ </header>
+ <div id="case-body">
+  <nav id="case-toc" aria-label="個案目錄"></nav>
+  <div id="case-book">
+   <div id="case-cites"><strong></strong><div id="case-links"></div><span></span></div>
+   <div id="case-credit">黃靜、李函俞（2021）《中山管理評論》<a target="_blank" rel="noopener noreferrer" id="case-url">開啟原刊 PDF ↗</a></div><div id="case-scroll" role="region" tabindex="0" aria-label="中山管理評論原文"><div id="case-stack"></div></div>
+  </div>
+ </div>
+</aside>
 <aside id="notes" aria-label="講稿練習" hidden>
  <header><div class="row"><strong id="who"></strong><button id="closeNotes" title="關閉講稿　N"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12m0-12L6 18"/></svg></button></div>
  <h2 id="subject"></h2>
@@ -1675,7 +1802,7 @@ body.pastel{background:radial-gradient(ellipse at 60% -30%,var(--paper),transpar
  <div class="rates"><button data-pace="0.25">0.25×</button><button data-pace="0.5" title="恢復預設速度">0.50×</button><button data-pace="0.75">0.75×</button><button data-pace="1">1.00×</button><button data-pace="1.25">1.25×</button></div>
  <small><kbd>[</kbd> 減速　<kbd>]</kbd> 加速　每次 0.05×<br>預設 0.50×，動畫與講稿提示同步調整。</small>
 </dialog>
-<dialog id="overview"><button class="close">關閉</button><h2>跳至頁面</h2><div id="overview-grid"></div></dialog><script type="application/json" id="segments">[[{"text": "各位老師、同學，大家好。我們是第八組。今天想請各位一起看一筆生意。\n\n二〇〇六年底，廈門海濱有一家化妝品廠，已經快經營不下去了。這時候，有人想把整家公司買下來。這個人叫謝建強，他在這裡當過高階主管。公司有什麼長處、有什麼麻煩，他比很多人都清楚。\n\n假如今天換你坐在謝董的位置，你會簽名嗎？要是簽了，接下來你會怎麼經營這家工廠？我們就從它做的一瓶沐浴乳說起。", "beats": [[0, "開場"], [3840, "收購背景"], [7310, "謝董"], [10700, "你會買嗎？"]], "cuts": [0, 35, 64, 124]}], [{"text": "想想你家浴室裡那瓶沐浴乳。你大概叫得出瓶子上的品牌。可是哪一家工廠做的，你知道嗎？\n\n", "beats": [], "cuts": []}, {"text": "謝董想買下的，就是這樣一家工廠。它做彩妝用品、護膚用品，也做沐浴用品。客戶給規格，工廠照著生產，這叫 OEM。如果連設計開發也一起做，就是 ODM。\n\n", "beats": [[3000, "OEM"], [5220, "ODM"]], "cuts": [35, 55]}, {"text": "工廠做得出這瓶沐浴乳，消費者喜不喜歡，卻很少有機會直接聽到。下次換誰來做，決定權還是在品牌客戶手上。", "beats": [[0, "工廠"], [620, "品牌客戶"], [1180, "消費者"], [2100, "接觸受阻"], [3480, "品牌決定"]], "cuts": [0, 0, 11, 19, 30]}], [{"text": "謝董看見了幾樣很難從頭建立的東西。這家公司做生意有信用，產品品質有口碑，老客戶信得過它，也累積了經銷管道。\n\n", "beats": [[0, "口碑"], [3050, "經銷管道"]], "cuts": [0, 44]}, {"text": "讓他有勇氣接手的，還有行銷部門裡的一批骨幹。光是這批人，就掌握了公司近一半的營業收入。", "beats": [], "cuts": []}, {"text": "謝董自己也準備了三年的流動資金。\n\n如果只知道這些，你會簽嗎？你信得過這批人，有沒有把握他們手上的客戶也會留下來？\n\n謝董決定全資收購，重組後，公司更名為廈門海馬化妝品有限公司。", "beats": [[0, "三年資金"], [1880, "骨幹回亮與提問"], [4200, "全資收購"]], "cuts": [0, 18, 59]}], [{"text": "謝董才接手一個月，多家長期合作的國外客戶陸續來信，要取消跟海馬的合作。", "beats": [], "cuts": []}, {"text": "這一下，接近五分之一的訂單就沒了。\n\n最讓人意外的，是這些老客戶過去明明很信任工廠的品質。怎麼換了老闆，一個月就走了？信裡說的理由，是海馬現有的生產技術，已經達不到他們要求的環保標準。\n\n拿剛才的沐浴乳來想。假如工廠能把每一瓶都做得跟上次一樣，卻過不了客戶現在的環保要求，老客戶還會把單留下來嗎？", "beats": [[130, "紅弧"], [240, "近五分之一"], [3100, "環保門檻"]], "cuts": [0, 0, 59]}], [{"text": "這幾封信還只是開頭。接下來半年，又陸續有海外客戶終止合作。更讓人擔心的，是有些生意從自己人手裡流了出去。\n\n", "beats": [], "cuts": []}, {"text": "當時有部分業務員為了增加個人收入，", "beats": [], "cuts": []}, {"text": "私下替其他企業接單，讓原本的客戶轉向同業。公司易主，人心浮動，也有高階主管離職。\n\n那幾位私下接單的業務員，跟謝董最看重的那批行銷骨幹，是不是同一批人？這一點我們不知道。不過，站在接手經營的立場，這就值得問了。客戶打電話來，找的是海馬，還是只找他熟悉的那一個人？", "beats": [[0, "私接訂單"], [1060, "轉向同行"], [1800, "客戶流失"], [3520, "主管離職"]], "cuts": [0, 10, 16, 31]}], [{"text": "就算把人留下來，生意會回來嗎？來看謝董在會議上拿出來的訂單紀錄。\n\n", "beats": [], "cuts": []}, {"text": "從二〇〇四年到二〇〇六年，彩妝、護膚、沐浴用品，三條線每一年都在零以下。彩妝的跌幅從百分之八擴大到將近百分之十六。連跌幅比較小的沐浴用品，到二〇〇六年也少了將近百分之九。\n\n", "beats": [[0, "三條線"], [530, "年末值"], [3400, "彩妝跌幅"], [6020, "三類比較"]], "cuts": [0, 0, 36, 57]}, {"text": "訂單已經連跌三年，海馬當然想把客戶找回來。假如明天有位老客戶說，「好，那瓶沐浴乳我再給你們做一次。」接著他問，「這一回，能保證準時交貨嗎？」換成你，敢答應嗎？", "beats": [[0, "老客戶續單"], [2800, "能準交嗎？"]], "cuts": [0, 56]}], [{"text": "我還不敢答應。我得先問生產部，這張單要用的料，哪一天能到齊？\n\n謝董在主管會議上給大家看過一張照片。客戶取消訂單，已經備好的原料就這麼堆在倉庫。", "beats": [], "cuts": []}, {"text": "可是去問生產部，他們常常抱怨的，偏偏是料沒到，生產進度受了影響。\n\n倉庫裡堆的跟產線等的，可能是兩批完全不同的料。假設我們要做剛剛那瓶沐浴乳，哪怕原料都在，只差客戶指定的那款壓頭，大家想想，這瓶沐浴乳能照約定出貨嗎？", "beats": [[0, "產線"], [1730, "虛線"], [2530, "叉號"], [4950, "未必同批"], [7900, "缺壓頭"], [9320, "能出貨嗎？"]], "cuts": [0, 16, 23, 45, 78, 90]}], [{"text": "拿這張假設的訂單，到海馬走一趟。\n\n總經理底下有十個部門。市場部接到訂單，生產部安排何時開工、算出要用多少料，採購部接到需求，才能去安排進貨。等產品做好，還得經過倉儲、物流，送到客戶手上。\n\n", "beats": [[0, "帶單"], [3170, "市場接單"], [4100, "生產提需求"], [6200, "採購備料"], [8120, "生產開工"], [9290, "倉儲出貨"]], "cuts": [0, 29, 37, 55, 71, 81]}, {"text": "生產部怪採購反應太慢，害他們沒辦法照進度做。採購部也有話說。生產沒早一點講要用哪些料，叫我們怎麼準備？\n\n", "beats": [[0, "斷點"], [400, "生產責問"], [2550, "採購回應"]], "cuts": [0, 0, 22]}, {"text": "如果把這張單攤開來看，需求哪天定的，採購哪天知道，材料又是哪天到的？三個時間一對，才知道下一步該查哪裡。", "beats": [[1180, "需求確定"], [1980, "通知採購"], [2780, "材料到貨"]], "cuts": [11, 18, 25]}], [{"text": "這件事在海馬吵過很多次。連公司的會計都提到過，市場部經理和生產部經理常為交貨的事爭執。市場部經理好不容易談來的生意，卻因為工廠沒能準時交貨，客戶跑了，獎金也受影響。", "beats": [], "cuts": []}, {"text": "市場部經理當然要問生產部，為什麼到了交貨那天，貨還沒做好？\n\n生產部覺得設備老、技術又跟不上，已經盡力了。訂單減少，市場部開發新客戶的能力是不是也要檢討？", "beats": [[0, "市場責問"], [3350, "設備老舊"], [5940, "反指"], [6500, "開發新客戶"]], "cuts": [0, 31, 53, 58]}, {"text": "市場部回過頭又問，客戶之前反映的問題，售後部處理了沒有？\n\n每個部門都說得出理由。可是到了約定出貨那天，客戶只會問海馬，我的貨呢？", "beats": [[0, "連向售後"], [930, "客訴"], [3320, "回看遲交箱"]], "cuts": [0, 9, 41]}], [{"text": "這些問題要怎麼解決？二〇〇六年底，謝董召開了一場高層管理會議。\n\n開會以前，謝董已經私下跟一些資深主管、新進管理人員和老員工聊過。等到各部門經理坐下來，大家神色凝重，以為這次要追究責任了。\n\n", "beats": [], "cuts": []}, {"text": "謝董卻笑著說，今天是來聊聊公司的未來，聊聊大家的未來。", "beats": [], "cuts": []}, {"text": "投影幕上，有市場資料、有那張原料堆在倉庫的照片，還有競爭對手推出的新產品。\n\n有些同業已經在做天然化妝品了。海馬就算明天把交期救回來，接下來要靠什麼跟人家競爭？", "beats": [[0, "競價"], [1100, "積料"], [2660, "天然產品"], [4950, "如何競爭？"]], "cuts": [0, 11, 24, 54]}], [{"text": "謝董有個想法。代工繼續接，同時開發天然產品，慢慢做出自己的品牌。這個想法一出來，三個部門算的是三筆不同的帳。\n\n", "beats": [[520, "代工、研發、品牌"]], "cuts": [0]}, {"text": "市場部想，平常接觸的是採購窗口，真要自己賣，第一瓶要賣給誰？", "beats": [], "cuts": []}, {"text": "生產部想，技術部管配方、做品質檢查，過去技術靠買，現在要自己開發，得花多少錢？\n\n謝董提出可以找人才，也可以和外面的研究機構合作。", "beats": [[0, "自研成本"], [3200, "研究機構"]], "cuts": [0, 51]}, {"text": "財務部經理一直低頭在筆記本上算，算完才站起來。按當年行情，請十名研發人員，每人年薪人民幣八萬元，一年光薪資就要八十萬。設備、試做，還沒算進去。", "beats": [[0, "財務部"], [3350, "人數與年薪"], [6450, "每年八十萬"]], "cuts": [0, 29, 55]}], [{"text": "現在，換各位坐到謝董那個位置。假設手上的新增預算只夠先做一件事。\n\n", "beats": [], "cuts": []}, {"text": "投在備料和交期，至少有機會保住現在的客戶，可是海外客戶要求的技術還是缺。", "beats": [[520, "穩交期"], [2360, "技術仍缺"]], "cuts": [0, 21]}, {"text": "投在新配方，試了也有可能做不出來。", "beats": [[520, "試配方"], [800, "可能失敗"]], "cuts": [0, 8]}, {"text": "直接做品牌，總算有機會接觸消費者，但通路要靠自己去跑。\n\n如果這筆錢由你來簽，你會先穩住交期、試做一款新配方，還是推出自己的品牌？選了這一項，你願意把哪一項往後放？", "beats": [[520, "品牌代價"], [3100, "先做哪一項？"]], "cuts": [0, 29]}], [{"text": "這筆預算，我們選試配方。現有團隊先核對料期跟產能，把交期顧好。品牌，我們願意等一等。\n\n不過，願意付試做費，跟願意買下整家公司，還是兩件事。回到簽約前，先把後來那些退單信放到一邊。同業在打價格戰，公司還有口碑和經銷管道。謝董熟悉團隊，也準備了三年流動資金。\n\n", "beats": [], "cuts": []}, {"text": "我們會有條件收購。主要客戶願不願意續單？", "beats": [], "cuts": []}, {"text": "骨幹能留任或交接嗎？", "beats": [[0, "留任交接"], [630, "客戶跟誰走？"]], "cuts": [0, 6]}, {"text": "把收購價、負債和轉型支出加起來，錢夠嗎？三關都過了，我們才簽。", "beats": [[0, "支出"], [1730, "資金能撐多久"], [2220, "有條件收購"]], "cuts": [0, 16, 20]}], [{"text": "接手之後，還要跟同業比價格嗎？用波特的通用策略來看，先問兩件事。海馬要服務誰？靠低成本，還是靠差異化取勝？\n\n", "beats": [], "cuts": []}, {"text": "假設兩家代工廠，一瓶沐浴乳都降價一塊錢。第一家改善製程，原料耗損少了，每瓶真的省下一塊。第二家做法照舊，為了搶單，自己少賺一塊。\n\n", "beats": [[2300, "甲廠省材料"], [5140, "乙廠少賺"], [6620, "兩廠對照"]], "cuts": [20, 44, 57]}, {"text": "海馬原來靠傳統製程參與低價競爭。可是，同樣的規格，它能長期比同業做得便宜嗎？缺了這個比較，就不能說它有成本領導的優勢。要是環保規格過不了關，報價再低也接不到單。", "beats": [[0, "缺少比較"], [3100, "成本領導？"], [4850, "環保門檻"]], "cuts": [0, 45, 59]}], [{"text": "所以我們會調整策略。有利潤的代工繼續做。市場部很少直接接觸消費者，自己的品牌先小量試賣，主要的錢用來解決品牌客戶的難題。\n\n", "beats": [], "cuts": []}, {"text": "比如有一家品牌商想換配方，有明確的環保和測試要求，也願意付費試做。我們先跟他合作，做出一款他驗得過、海馬也能穩定量產的沐浴乳。\n\n", "beats": [], "cuts": []}, {"text": "這就是我們選的差異化聚焦。聚焦，指先服務哪一群人。差異化，指這群人為什麼願意把訂單交給海馬。等客戶付了試做費、樣品通過驗收，扣掉新增成本還有毛利，我們再擴大投入。", "beats": [[0, "共同驗證"], [3200, "付費"], [4260, "驗收"], [5060, "毛利"], [6360, "再擴大"]], "cuts": [0, 46, 55, 62, 73]}], [{"text": "要靠新配方拿到這筆試單，組織該怎麼配合？我們會先保留原本的職能分工，指定一位產品協調者，從客戶提出要求一路跟到交貨。\n\n", "beats": [], "cuts": []}, {"text": "市場部和售後部先把規格確認清楚。考慮到一次聘十個人的薪資負擔，我們先找研究機構合作。技術部跟著試配方、學會驗證，也繼續做品檢。採購確認材料哪天到，生產確認哪天做得完，市場部才答覆客戶。\n\n", "beats": [[0, "確認規格"], [3680, "技術試做"], [7520, "料期與產能"], [9860, "市場答覆"]], "cuts": [0, 31, 63, 83]}, {"text": "如果客戶臨時要換配方呢？協調者要把受影響的項目找出來，重新確認品質、料期和產能。各主管決定專業上的做法。真要挪用別張訂單的產能，才請總經理裁決。", "beats": [[0, "回驗"], [2700, "重驗配方"], [5200, "影響他單才裁決"]], "cuts": [0, 27, 52]}], [{"text": "我們會先試一款產品。謝董後來怎麼做？他直接改了組織。\n\n海馬繼續做代工，也開發天然化妝品、建立自有品牌。技術上，從向外購買轉向自主研發，跟大學和研究機構合作。", "beats": [], "cuts": []}, {"text": "原本的技術部撤銷，成立研發部。市場部跟售後部合併，採購部也併入生產部。\n\n看總經理下面正中間的位置。海馬多了一個產品部，彩妝、護膚、沐浴用品，各有一位產品經理。一類產品的資訊，現在有專人跨部門統籌了。\n\n", "beats": [[0, "隸屬"], [550, "六部門"], [930, "研發"], [1680, "合併"], [2850, "採購併入"], [5720, "產品部"], [6890, "三經理"], [9160, "主標"]], "cuts": [0, 0, 9, 15, 25, 50, 60, 80]}, {"text": "有兩個問題，光看這張圖還看不出來。三類產品的交期撞在一起，誰決定先後？技術部撤掉以後，原來每天做的品質檢查，又由誰接手？", "beats": [[0, "橫向協調"], [1920, "排程裁決"], [3850, "品檢接手"]], "cuts": [0, 17, 35]}], [{"text": "這樣改，海馬得到了什麼？市場部跑展會、登門拜訪。九個月後，新型洗護用品拿到多家高級飯店的訂單，海馬也接下中國移動為北京奧運訂製的兩萬套禮品。後來，自有品牌還進了上百家五星級飯店。\n\n", "beats": [], "cuts": []}, {"text": "另一筆生意，得從玫瑰花說起。二〇一六年，研發部研究怎麼提取玫瑰花的成分，意外掌握了無水化妝品的生產工藝。二〇一九年，國外品牌在找合作夥伴，海馬有這門技術，又有 ISO 22716 等品質管理認證，接到了大筆訂單。\n\n", "beats": [[0, "玫瑰"], [3150, "無水工藝"], [6350, "認證"], [8530, "接單"]], "cuts": [0, 36, 77, 98]}, {"text": "到了二〇二〇年，無水化妝品的訂單量增長率達到百分之七十二。少了成本和利潤資料，全公司多賺了多少，還算不出來。那這筆大單，有多少功勞該記在改組上？", "beats": [[200, "3%"], [860, "29%"], [1520, "60%"], [2440, "72%"], [3420, "獲利呢？"]], "cuts": [0, 0, 0, 0, 29]}], [{"text": "光看訂單數字，分不出來。", "beats": [], "cuts": []}, {"text": "假如那家海外品牌早幾年來，海馬還沒有掌握無水工藝，光靠一張新的組織圖，接得住嗎？\n\n反過來想，研究人員有了新發現，市場部卻不知道哪個客戶用得上，生產部也沒辦法把樣品穩定做成一整批產品，這個發現能換成訂單嗎？\n\n", "beats": [[0, "訂單若早到"], [3150, "技術如何變訂單？"]], "cuts": [0, 42]}, {"text": "所以我們想查的，是產品經理和研發部介入以後，從客戶提出需要，到樣品通過、正式量產，中間究竟少等了多久。找到幾件條件接近的新產品，比較開發時間、量產成功率和毛利，才比較說得清楚改組幫上了什麼忙。", "beats": [[3300, "開發天數"], [4100, "量產成功率"], [4730, "毛利"]], "cuts": [64, 71, 76]}], [{"text": "再回到剛剛那場爭執。生產說採購慢，採購說生產通知得晚。現在採購併進了生產部，開會也許少吵幾次，材料會不會早一天到？\n\n假設一款壓頭要七天才能到貨，工廠星期五要用，星期三才把需求交給採購。", "beats": [], "cuts": []}, {"text": "就算採購當天把訂單發出去，最快也得下星期三才到，", "beats": [[0, "週三下單"], [1930, "下週三到料"]], "cuts": [0, 17]}, {"text": "晚了五天。\n\n", "beats": [[0, "週五開工"], [520, "晚到五天"]], "cuts": [0, 0]}, {"text": "所以我們會抽幾張改組前後條件相近的單，先查需求確定到通知採購隔了多久，再看材料哪天到、缺料停工少了幾小時。最後，拿第一次答應客戶的日期來算準交率。這才知道客戶有沒有感受到差別。", "beats": [], "cuts": []}], [{"text": "接下來，假設沐浴用品、彩妝和護膚用品，這一週都要用同一條包裝線。三位產品經理各有一個大客戶在等。", "beats": [], "cuts": []}, {"text": "換成你是生產主管，先聽誰的？\n\n如果每位產品經理的考績，都只看自己那條線的業績，那他當然會替自己的客戶爭取。三個人可能都盡了責，公司還是可能得讓其中一位客戶失望。\n\n", "beats": [[0, "三線同時匯流"], [930, "等初答"]], "cuts": [0, 9]}, {"text": "我們會請產品經理把原本承諾的日期、延期的代價、還有沒有別的產能列出來。不影響其他客戶的，由生產主管調度。必須讓某一張單往後排的，再由總經理作取捨。", "beats": [[0, "三個依據"], [3200, "主管排程"], [5620, "他單受影響才裁決"], [6850, "記錄理由"]], "cuts": [0, 44, 64, 69]}], [{"text": "謝董當年為什麼想做品牌？因為大客戶下一張單給誰，海馬作不了主。很有意思的是，後來讓海馬接到大筆生意的，又是一家海外品牌。\n\n", "beats": [], "cuts": []}, {"text": "這算不算走回老路？我覺得要看客戶為什麼找它。過去可能有好幾家工廠都做得出來，當時國內能做無水化妝品的廠商很少，加上海馬有多項認證，海馬談條件的空間就可能變大。\n\n", "beats": [[0, "代工議價"], [3250, "客戶集中度"]], "cuts": [0, 65]}, {"text": "做自己的品牌，除了生產成本，還得扣掉通路費用。最後剩多少利潤？消費者會不會再買？做代工，得看訂單集中在哪些客戶手上。", "beats": [[450, "售價"], [930, "成本"], [1980, "通路費"], [2600, "利潤"], [3600, "回購"], [4720, "代工客戶集中度"]], "cuts": [0, 9, 18, 23, 31, 40]}, {"text": "所以我們會把代工留著，品牌先試賣，等回購和利潤都站得住腳再擴大。到那時，大客戶要求降價，海馬才可能有底氣說不。", "beats": [], "cuts": []}], [{"text": "假設改組後，你是海馬的業務，今天客戶打來，想把那瓶沐浴乳換個香味，還想提早出貨。這種電話，做製造業的同學應該很熟悉。你會怎麼回？\n\n", "beats": [], "cuts": []}, {"text": "我會說，「我先跟廠裡確認，今天下午三點以前回您電話，好嗎？」接著請研發部評估改配方要重做哪些測試，生產部的採購查新香精何時到，生產主管查排程。", "beats": [[0, "三點前回電"], [3150, "研發"], [5450, "採購"], [7120, "生產"]], "cuts": [0, 30, 49, 63]}, {"text": "會耽誤其他客戶的訂單，就讓總經理裁決。\n\n到了三點，哪怕還有一項沒確認，我也要回電說清楚進度。交期等確認後再答應，", "beats": [[0, "急單"], [1180, "延誤他單"], [3990, "確認再答交期"]], "cuts": [0, 11, 47]}, {"text": "出貨要由負責品質的人看檢驗結果放行。原來答應哪天、後來改到哪天、為什麼改，都記在同一張訂單上。", "beats": [[0, "檢驗放行"], [2120, "留下改期紀錄"]], "cuts": [0, 18]}], [{"text": "還記得開場那瓶沐浴乳嗎？回到二〇〇六年底，謝董看上這家工廠，尤其看重那群掌握近半營收的行銷骨幹。換作我們，在簽約前還想做個小測試。\n\n", "beats": [], "cuts": []}, {"text": "請海馬挑一張最近改過交期的單，讓另一位同事接手。客戶最後要哪個配方？我們答應哪一天交？當初為什麼改？今天客戶再打來，他能不能接著談下去？\n\n要是每一題都得回頭找原來那位業務，我會先把筆放下。如果換了人，海馬還能準時交貨、品質過關，這筆生意有利潤，客戶也願意續單，前面說的三個條件又都查清楚了，這時候我才敢簽。\n\n", "beats": [[2800, "配方"], [4040, "承諾日"], [5160, "原因"], [6040, "接手測試"], [8200, "簽約"], [11250, "四問"]], "cuts": [24, 34, 43, 50, 70, 95]}, {"text": "說到底，客戶下一次打來，找的是那位業務，還是海馬？謝謝大家。", "beats": [[0, "底線"], [300, "客戶"], [1230, "業務還是海馬？"]], "cuts": [0, 4, 12]}]]</script><dialog id="theme-panel" aria-labelledby="look-title"><button class="close">關閉</button><h2 id="look-title">外觀</h2><div class="switch" role="tablist" aria-label="外觀設定"><button role="tab" id="color-tab" aria-selected="true" aria-controls="colors">配色</button><button role="tab" id="type-tab" aria-selected="false" tabindex="-1" aria-controls="faces">字型</button></div><div id="colors" role="tabpanel" aria-labelledby="color-tab"><p class="theme-help">選擇投影色系，切換後立即套用。</p><div class="theme-grid"><button class="theme-choice" data-theme-choice="A" aria-pressed="false"><span class="theme-swatches"><i style="background:#f7fafc"></i><i style="background:#102b4d"></i><i style="background:#0077d9"></i><i style="background:#e7eff5"></i></span><b>A · 靛藍</b><small>配色變體</small></button><button class="theme-choice" data-theme-choice="B" aria-pressed="false"><span class="theme-swatches"><i style="background:#fff8ee"></i><i style="background:#611b2c"></i><i style="background:#b52848"></i><i style="background:#f0dfd9"></i></span><b>B · 酒紅</b><small>配色變體</small></button><button class="theme-choice" data-theme-choice="C" aria-pressed="false"><span class="theme-swatches"><i style="background:#FAF5EE"></i><i style="background:#301E35"></i><i style="background:#C34C40"></i><i style="background:#EEB6AE"></i></span><b>C · 梅紫與珊瑚</b><small>原版配色</small></button><button class="theme-choice" data-theme-choice="D" aria-pressed="false"><span class="theme-swatches"><i style="background:#122843"></i><i style="background:#fffcf5"></i><i style="background:#d9bb80"></i><i style="background:#203b59"></i></span><b>D · 深藍</b><small>配色變體</small></button><button class="theme-choice" data-theme-choice="E" aria-pressed="false"><span class="theme-swatches"><i style="background:#fcfcf9"></i><i style="background:#232323"></i><i style="background:#245da9"></i><i style="background:#e8e8e3"></i></span><b>E · 炭灰</b><small>配色變體</small></button><button class="theme-choice" data-theme-choice="F" aria-pressed="true"><span class="theme-swatches"><i style="background:#FFF6F8"></i><i style="background:#493747"></i><i style="background:#F6BFD2"></i><i style="background:#AB365F"></i><i style="background:#286680"></i></span><b>F · 吉伊卡哇粉紅</b><small>新版預設</small></button><button class="theme-choice" data-theme-choice="G" aria-pressed="false"><span class="theme-swatches"><i style="background:#F3FAFF"></i><i style="background:#303C50"></i><i style="background:#B9DFF7"></i><i style="background:#28668C"></i><i style="background:#AC395E"></i></span><b>G · 小八貓粉藍</b><small>粉彩配色</small></button></div><button id="theme-reset">恢復預設 F · 吉伊卡哇粉紅</button></div><div id="faces" role="tabpanel" aria-labelledby="type-tab" hidden><p class="theme-help">即時預覽，自動記住設定。Zen Maru Gothic 缺字由 GenSenRounded2 TW 補上。</p><label class="type-row"><span><b>封面與各頁標題</b><small data-font-role="title">廈門海馬化妝品</small></span><select id="type-title" data-layer="title" aria-label="封面與各頁標題"><option value="sans">原版黑體</option><option value="zen">Zen Maru Gothic ＋ GenSenRounded2 TW</option><option value="round">GenSenRounded2 TW</option><option value="song">宋體 · Noto Serif TC</option></select></label><label class="type-row"><span><b>重點提問</b><small data-font-role="question">海馬能準時交貨嗎？</small></span><select id="type-question" data-layer="question" aria-label="重點提問"><option value="sans">原版黑體</option><option value="zen">Zen Maru Gothic ＋ GenSenRounded2 TW</option><option value="round">GenSenRounded2 TW</option><option value="song">宋體 · Noto Serif TC</option></select></label><label class="type-row"><span><b>內文</b><small data-font-role="body">先跟廠裡確認交期。</small></span><select id="type-body" data-layer="body" aria-label="內文"><option value="sans">原版黑體</option><option value="zen">Zen Maru Gothic ＋ GenSenRounded2 TW</option><option value="round">GenSenRounded2 TW</option><option value="song">宋體 · Noto Serif TC</option></select></label><label class="type-row"><span><b>圖表與數字</b><small data-font-role="chart">彩妝 −15.9%　OEM</small></span><select id="type-chart" data-layer="chart" aria-label="圖表與數字"><option value="sans">原版黑體</option><option value="zen">Zen Maru Gothic ＋ GenSenRounded2 TW</option><option value="round">GenSenRounded2 TW</option><option value="song">宋體 · Noto Serif TC</option></select></label><label class="type-row"><span><b>工具列與講稿</b><small data-font-role="ui">講稿練習　／　P06</small></span><select id="type-ui" data-layer="ui" aria-label="工具列與講稿"><option value="sans">原版黑體</option><option value="zen">Zen Maru Gothic ＋ GenSenRounded2 TW</option><option value="round">GenSenRounded2 TW</option><option value="song">宋體 · Noto Serif TC</option></select></label><button id="font-reset">恢復字型預設</button><details><summary>離線內嵌字型與授權</summary><pre>Zen Maru Gothic • Copyright 2021 The Zen Maru Gothic Authors (https://github.com/googlefonts/zen-marugothic)
+<dialog id="overview"><button class="close">關閉</button><h2>跳至頁面</h2><div id="overview-grid"></div></dialog><script type="application/json" id="segments">[[{"text": "各位老師、同學，大家好。我們是第八組。今天想請各位一起看一筆生意。\n\n二〇〇六年底，廈門海濱有一家化妝品廠，已經快經營不下去了。這時候，有人想把整家公司買下來。這個人叫謝建強，他在這裡當過高階主管。公司有什麼長處、有什麼麻煩，他比很多人都清楚。\n\n假如今天換你坐在謝董的位置，你會簽名嗎？要是簽了，接下來你會怎麼經營這家工廠？我們就從它做的一瓶沐浴乳說起。", "beats": [[0, "開場"], [3840, "收購背景"], [7310, "謝董"], [10700, "你會買嗎？"]], "cuts": [0, 35, 64, 124]}], [{"text": "想想你家浴室裡那瓶沐浴乳。你大概叫得出瓶子上的品牌。可是哪一家工廠做的，你知道嗎？\n\n", "beats": [], "cuts": []}, {"text": "謝董想買下的，就是這樣一家工廠。它做彩妝用品、護膚用品，也做沐浴用品。客戶給規格，工廠照著生產，這叫 OEM。如果連設計開發也一起做，就是 ODM。\n\n", "beats": [[3000, "OEM"], [5220, "ODM"]], "cuts": [35, 55]}, {"text": "工廠做得出這瓶沐浴乳，消費者喜不喜歡，卻很少有機會直接聽到。下次換誰來做，決定權還是在品牌客戶手上。", "beats": [[0, "工廠"], [620, "品牌客戶"], [1180, "消費者"], [2100, "接觸受阻"], [3480, "品牌決定"]], "cuts": [0, 0, 11, 19, 30]}], [{"text": "謝董看見了幾樣很難從頭建立的東西。這家公司做生意有信用，產品品質有口碑，老客戶信得過它，也累積了經銷管道。\n\n", "beats": [[0, "口碑"], [3050, "經銷管道"]], "cuts": [0, 44]}, {"text": "讓他有勇氣接手的，還有行銷部門裡的一批骨幹。光是這批人，就掌握了公司近一半的營業收入。", "beats": [], "cuts": []}, {"text": "謝董自己也準備了三年的流動資金。\n\n如果只知道這些，你會簽嗎？你信得過這批人，有沒有把握他們手上的客戶也會留下來？\n\n謝董決定全資收購，重組後，公司更名為廈門海馬化妝品有限公司。", "beats": [[0, "三年資金"], [1880, "骨幹回亮與提問"], [4200, "全資收購"]], "cuts": [0, 18, 59]}], [{"text": "謝董才接手一個月，多家長期合作的國外客戶陸續來信，要取消跟海馬的合作。", "beats": [], "cuts": []}, {"text": "這一下，接近五分之一的訂單就沒了。\n\n最讓人意外的，是這些老客戶過去明明很信任工廠的品質。怎麼換了老闆，一個月就走了？信裡說的理由，是海馬現有的生產技術，已經達不到他們要求的環保標準。\n\n拿剛才的沐浴乳來想。假如工廠能把每一瓶都做得跟上次一樣，卻過不了客戶現在的環保要求，老客戶還會把單留下來嗎？", "beats": [[130, "紅弧"], [240, "近五分之一"], [3100, "環保門檻"]], "cuts": [0, 0, 59]}], [{"text": "這幾封信還只是開頭。接下來半年，又陸續有海外客戶終止合作。更讓人擔心的，是有些生意從自己人手裡流了出去。\n\n", "beats": [], "cuts": []}, {"text": "當時有部分業務員為了增加個人收入，", "beats": [], "cuts": []}, {"text": "私下替其他企業接單，讓原本的客戶轉向同業。公司易主，人心浮動，也有高階主管離職。\n\n那幾位私下接單的業務員，跟謝董最看重的那批行銷骨幹，是不是同一批人？這一點我們不知道。不過，站在接手經營的立場，這就值得問了。客戶打電話來，找的是海馬，還是只找他熟悉的那一個人？", "beats": [[0, "私接訂單"], [1060, "轉向同行"], [1800, "客戶流失"], [3520, "主管離職"]], "cuts": [0, 10, 16, 31]}], [{"text": "就算把人留下來，生意會回來嗎？來看謝董在會議上拿出來的訂單紀錄。\n\n", "beats": [], "cuts": []}, {"text": "從二〇〇四年到二〇〇六年，彩妝、護膚、沐浴用品，三條線每一年都在零以下。彩妝的跌幅從百分之八擴大到將近百分之十六。連跌幅比較小的沐浴用品，到二〇〇六年也少了將近百分之九。\n\n", "beats": [[0, "三條線"], [530, "年末值"], [3400, "彩妝跌幅"], [6020, "三類比較"]], "cuts": [0, 0, 36, 57]}, {"text": "訂單已經連跌三年，海馬當然想把客戶找回來。假如明天有位老客戶說，「好，那瓶沐浴乳我再給你們做一次。」接著他問，「這一回，能保證準時交貨嗎？」換成你，敢答應嗎？", "beats": [[0, "老客戶續單"], [2800, "能準交嗎？"]], "cuts": [0, 56]}], [{"text": "我還不敢答應。我得先問生產部，這張單要用的料，哪一天能到齊？\n\n謝董在主管會議上給大家看過一張照片。客戶取消訂單，已經備好的原料就這麼堆在倉庫。", "beats": [], "cuts": []}, {"text": "可是去問生產部，他們常常抱怨的，偏偏是料沒到，生產進度受了影響。\n\n倉庫裡堆的跟產線等的，可能是兩批完全不同的料。假設我們要做剛剛那瓶沐浴乳，哪怕原料都在，只差客戶指定的那款壓頭，大家想想，這瓶沐浴乳能照約定出貨嗎？", "beats": [[0, "產線"], [1730, "虛線"], [2530, "叉號"], [4950, "未必同批"], [7900, "缺壓頭"], [9320, "能出貨嗎？"]], "cuts": [0, 16, 23, 45, 78, 90]}], [{"text": "拿這張假設的訂單，到海馬走一趟。\n\n總經理底下有十個部門。市場部接到訂單，生產部安排何時開工、算出要用多少料，採購部接到需求，才能去安排進貨。等產品做好，還得經過倉儲、物流，送到客戶手上。\n\n", "beats": [[0, "帶單"], [2536, "市場接單"], [3280, "生產提需求"], [4960, "採購備料"], [6496, "生產開工"], [7432, "倉儲出貨"]], "cuts": [0, 29, 37, 55, 71, 81]}, {"text": "生產部怪採購反應太慢，害他們沒辦法照進度做。採購部也有話說。生產沒早一點講要用哪些料，叫我們怎麼準備？\n\n", "beats": [[0, "斷點"], [400, "生產責問"], [2550, "採購回應"]], "cuts": [0, 0, 22]}, {"text": "如果把這張單攤開來看，需求哪天定的，採購哪天知道，材料又是哪天到的？三個時間一對，才知道下一步該查哪裡。", "beats": [[1180, "需求確定"], [1980, "通知採購"], [2780, "材料到貨"]], "cuts": [11, 18, 25]}], [{"text": "這件事在海馬吵過很多次。連公司的會計都提到過，市場部經理和生產部經理常為交貨的事爭執。市場部經理好不容易談來的生意，卻因為工廠沒能準時交貨，客戶跑了，獎金也受影響。", "beats": [], "cuts": []}, {"text": "市場部經理當然要問生產部，為什麼到了交貨那天，貨還沒做好？\n\n生產部覺得設備老、技術又跟不上，已經盡力了。訂單減少，市場部開發新客戶的能力是不是也要檢討？", "beats": [[0, "市場責問"], [3350, "設備老舊"], [5940, "反指"], [6500, "開發新客戶"]], "cuts": [0, 31, 53, 58]}, {"text": "市場部回過頭又問，客戶之前反映的問題，售後部處理了沒有？\n\n每個部門都說得出理由。可是到了約定出貨那天，客戶只會問海馬，我的貨呢？", "beats": [[0, "連向售後"], [930, "客訴"], [3320, "回看遲交箱"]], "cuts": [0, 9, 41]}], [{"text": "這些問題要怎麼解決？二〇〇六年底，謝董召開了一場高層管理會議。\n\n開會以前，謝董已經私下跟一些資深主管、新進管理人員和老員工聊過。等到各部門經理坐下來，大家神色凝重，以為這次要追究責任了。\n\n", "beats": [], "cuts": []}, {"text": "謝董卻笑著說，今天是來聊聊公司的未來，聊聊大家的未來。", "beats": [], "cuts": []}, {"text": "投影幕上，有市場資料、有那張原料堆在倉庫的照片，還有競爭對手推出的新產品。\n\n有些同業已經在做天然化妝品了。海馬就算明天把交期救回來，接下來要靠什麼跟人家競爭？", "beats": [[0, "競價"], [1100, "積料"], [2660, "天然產品"], [4950, "如何競爭？"]], "cuts": [0, 11, 24, 54]}], [{"text": "謝董有個想法。代工繼續接，同時開發天然產品，慢慢做出自己的品牌。這個想法一出來，三個部門算的是三筆不同的帳。\n\n", "beats": [[520, "代工"], [1600, "研發"], [2680, "品牌"]], "cuts": [7, 13, 22]}, {"text": "市場部想，平常接觸的是採購窗口，真要自己賣，第一瓶要賣給誰？", "beats": [], "cuts": []}, {"text": "生產部想，技術部管配方、做品質檢查，過去技術靠買，現在要自己開發，得花多少錢？\n\n謝董提出可以找人才，也可以和外面的研究機構合作。", "beats": [[0, "自研成本"], [3200, "研究機構"]], "cuts": [0, 51]}, {"text": "財務部經理一直低頭在筆記本上算，算完才站起來。按當年行情，請十名研發人員，每人年薪人民幣八萬元，一年光薪資就要八十萬。設備、試做，還沒算進去。", "beats": [[0, "財務部"], [3350, "人數與年薪"], [6450, "每年八十萬"]], "cuts": [0, 29, 55]}], [{"text": "現在，換各位坐到謝董那個位置。假設手上的新增預算只夠先做一件事。\n\n", "beats": [], "cuts": []}, {"text": "投在備料和交期，至少有機會保住現在的客戶，可是海外客戶要求的技術還是缺。", "beats": [[520, "穩交期"], [2360, "技術仍缺"]], "cuts": [0, 21]}, {"text": "投在新配方，試了也有可能做不出來。", "beats": [[520, "試配方"], [800, "可能失敗"]], "cuts": [0, 8]}, {"text": "直接做品牌，總算有機會接觸消費者，但通路要靠自己去跑。\n\n如果這筆錢由你來簽，你會先穩住交期、試做一款新配方，還是推出自己的品牌？選了這一項，你願意把哪一項往後放？", "beats": [[520, "品牌代價"], [3100, "先做哪一項？"]], "cuts": [0, 29]}], [{"text": "這筆預算，我們選試配方。現有團隊先核對料期跟產能，把交期顧好。品牌，我們願意等一等。\n\n不過，願意付試做費，跟願意買下整家公司，還是兩件事。回到簽約前，先把後來那些退單信放到一邊。同業在打價格戰，公司還有口碑和經銷管道。謝董熟悉團隊，也準備了三年流動資金。\n\n", "beats": [], "cuts": []}, {"text": "我們會有條件收購。主要客戶願不願意續單？", "beats": [], "cuts": []}, {"text": "骨幹能留任或交接嗎？", "beats": [[0, "留任交接"], [630, "客戶跟誰走？"]], "cuts": [0, 6]}, {"text": "把收購價、負債和轉型支出加起來，錢夠嗎？三關都過了，我們才簽。", "beats": [[0, "支出"], [1730, "資金能撐多久"], [2220, "有條件收購"]], "cuts": [0, 16, 20]}], [{"text": "接手之後，還要跟同業比價格嗎？用波特的通用策略來看，先問兩件事。海馬要服務誰？靠低成本，還是靠差異化取勝？\n\n", "beats": [], "cuts": []}, {"text": "假設兩家代工廠，一瓶沐浴乳都降價一塊錢。第一家改善製程，原料耗損少了，每瓶真的省下一塊。第二家做法照舊，為了搶單，自己少賺一塊。\n\n", "beats": [[2300, "甲廠省材料"], [5140, "乙廠少賺"], [6620, "兩廠對照"]], "cuts": [20, 44, 57]}, {"text": "海馬原來靠傳統製程參與低價競爭。可是，同樣的規格，它能長期比同業做得便宜嗎？缺了這個比較，就不能說它有成本領導的優勢。要是環保規格過不了關，報價再低也接不到單。", "beats": [[0, "缺少比較"], [3100, "成本領導？"], [4850, "環保門檻"]], "cuts": [0, 45, 59]}], [{"text": "所以我們會調整策略。有利潤的代工繼續做。市場部很少直接接觸消費者，自己的品牌先小量試賣，主要的錢用來解決品牌客戶的難題。\n\n", "beats": [], "cuts": []}, {"text": "比如有一家品牌商想換配方，有明確的環保和測試要求，也願意付費試做。我們先跟他合作，做出一款他驗得過、海馬也能穩定量產的沐浴乳。\n\n", "beats": [], "cuts": []}, {"text": "這就是我們選的差異化聚焦。聚焦，指先服務哪一群人。差異化，指這群人為什麼願意把訂單交給海馬。等客戶付了試做費、樣品通過驗收，扣掉新增成本還有毛利，我們再擴大投入。", "beats": [[0, "共同驗證"], [3200, "付費"], [4260, "驗收"], [5060, "毛利"], [6360, "再擴大"]], "cuts": [0, 46, 55, 62, 73]}], [{"text": "要靠新配方拿到這筆試單，組織該怎麼配合？我們會先保留原本的職能分工，指定一位產品協調者，從客戶提出要求一路跟到交貨。\n\n", "beats": [], "cuts": []}, {"text": "市場部和售後部先把規格確認清楚。考慮到一次聘十個人的薪資負擔，我們先找研究機構合作。技術部跟著試配方、學會驗證，也繼續做品檢。採購確認材料哪天到，生產確認哪天做得完，市場部才答覆客戶。\n\n", "beats": [[0, "確認規格"], [3680, "技術試做"], [7520, "料期與產能"], [9860, "市場答覆"]], "cuts": [0, 31, 63, 83]}, {"text": "如果客戶臨時要換配方呢？協調者要把受影響的項目找出來，重新確認品質、料期和產能。各主管決定專業上的做法。真要挪用別張訂單的產能，才請總經理裁決。", "beats": [[0, "回驗"], [2700, "重驗配方"], [5200, "影響他單才裁決"]], "cuts": [0, 27, 52]}], [{"text": "我們會先試一款產品。謝董後來怎麼做？他直接改了組織。\n\n海馬繼續做代工，也開發天然化妝品、建立自有品牌。技術上，從向外購買轉向自主研發，跟大學和研究機構合作。", "beats": [], "cuts": []}, {"text": "原本的技術部撤銷，成立研發部。市場部跟售後部合併，採購部也併入生產部。\n\n看總經理下面正中間的位置。海馬多了一個產品部，彩妝、護膚、沐浴用品，各有一位產品經理。一類產品的資訊，現在有專人跨部門統籌了。\n\n", "beats": [[0, "隸屬"], [550, "六部門"], [930, "研發"], [1680, "合併"], [2850, "採購併入"], [5720, "產品部"], [6890, "三經理"], [9160, "主標"]], "cuts": [0, 0, 9, 15, 25, 50, 60, 80]}, {"text": "有兩個問題，光看這張圖還看不出來。三類產品的交期撞在一起，誰決定先後？技術部撤掉以後，原來每天做的品質檢查，又由誰接手？", "beats": [[0, "橫向協調"], [1920, "排程裁決"], [3850, "品檢接手"]], "cuts": [0, 17, 35]}], [{"text": "這樣改，海馬得到了什麼？市場部跑展會、登門拜訪。九個月後，新型洗護用品拿到多家高級飯店的訂單，海馬也接下中國移動為北京奧運訂製的兩萬套禮品。後來，自有品牌還進了上百家五星級飯店。\n\n", "beats": [], "cuts": []}, {"text": "另一筆生意，得從玫瑰花說起。二〇一六年，研發部研究怎麼提取玫瑰花的成分，意外掌握了無水化妝品的生產工藝。二〇一九年，國外品牌在找合作夥伴，海馬有這門技術，又有 ISO 22716 等品質管理認證，接到了大筆訂單。\n\n", "beats": [[0, "玫瑰"], [3150, "無水工藝"], [6350, "認證"], [8530, "接單"]], "cuts": [0, 36, 77, 98]}, {"text": "到了二〇二〇年，無水化妝品的訂單量增長率達到百分之七十二。少了成本和利潤資料，全公司多賺了多少，還算不出來。那這筆大單，有多少功勞該記在改組上？", "beats": [[200, "3%"], [860, "29%"], [1520, "60%"], [2440, "72%"], [3420, "獲利呢？"]], "cuts": [0, 0, 0, 0, 29]}], [{"text": "光看訂單數字，分不出來。", "beats": [], "cuts": []}, {"text": "假如那家海外品牌早幾年來，海馬還沒有掌握無水工藝，光靠一張新的組織圖，接得住嗎？\n\n反過來想，研究人員有了新發現，市場部卻不知道哪個客戶用得上，生產部也沒辦法把樣品穩定做成一整批產品，這個發現能換成訂單嗎？\n\n", "beats": [[0, "訂單若早到"], [3150, "技術如何變訂單？"]], "cuts": [0, 42]}, {"text": "所以我們想查的，是產品經理和研發部介入以後，從客戶提出需要，到樣品通過、正式量產，中間究竟少等了多久。找到幾件條件接近的新產品，比較開發時間、量產成功率和毛利，才比較說得清楚改組幫上了什麼忙。", "beats": [[3300, "開發天數"], [4100, "量產成功率"], [4730, "毛利"]], "cuts": [64, 71, 76]}], [{"text": "再回到剛剛那場爭執。生產說採購慢，採購說生產通知得晚。現在採購併進了生產部，開會也許少吵幾次，材料會不會早一天到？\n\n假設一款壓頭要七天才能到貨，工廠星期五要用，星期三才把需求交給採購。", "beats": [], "cuts": []}, {"text": "就算採購當天把訂單發出去，最快也得下星期三才到，", "beats": [[0, "週三下單"], [1930, "下週三到料"]], "cuts": [0, 17]}, {"text": "晚了五天。\n\n", "beats": [[0, "週五開工"], [520, "晚到五天"]], "cuts": [0, 0]}, {"text": "所以我們會抽幾張改組前後條件相近的單，先查需求確定到通知採購隔了多久，再看材料哪天到、缺料停工少了幾小時。最後，拿第一次答應客戶的日期來算準交率。這才知道客戶有沒有感受到差別。", "beats": [], "cuts": []}], [{"text": "接下來，假設沐浴用品、彩妝和護膚用品，這一週都要用同一條包裝線。三位產品經理各有一個大客戶在等。", "beats": [], "cuts": []}, {"text": "換成你是生產主管，先聽誰的？\n\n如果每位產品經理的考績，都只看自己那條線的業績，那他當然會替自己的客戶爭取。三個人可能都盡了責，公司還是可能得讓其中一位客戶失望。\n\n", "beats": [[0, "三線同時匯流"], [930, "等初答"]], "cuts": [0, 9]}, {"text": "我們會請產品經理把原本承諾的日期、延期的代價、還有沒有別的產能列出來。不影響其他客戶的，由生產主管調度。必須讓某一張單往後排的，再由總經理作取捨。", "beats": [[0, "三個依據"], [3200, "主管排程"], [5620, "他單受影響才裁決"], [6850, "記錄理由"]], "cuts": [0, 44, 64, 69]}], [{"text": "謝董當年為什麼想做品牌？因為大客戶下一張單給誰，海馬作不了主。很有意思的是，後來讓海馬接到大筆生意的，又是一家海外品牌。\n\n", "beats": [], "cuts": []}, {"text": "這算不算走回老路？我覺得要看客戶為什麼找它。過去可能有好幾家工廠都做得出來，當時國內能做無水化妝品的廠商很少，加上海馬有多項認證，海馬談條件的空間就可能變大。\n\n", "beats": [[0, "代工議價"], [3250, "客戶集中度"]], "cuts": [0, 65]}, {"text": "做自己的品牌，除了生產成本，還得扣掉通路費用。最後剩多少利潤？消費者會不會再買？做代工，得看訂單集中在哪些客戶手上。", "beats": [[450, "售價"], [930, "成本"], [1980, "通路費"], [2600, "利潤"], [3600, "回購"], [4720, "代工客戶集中度"]], "cuts": [0, 9, 18, 23, 31, 40]}, {"text": "所以我們會把代工留著，品牌先試賣，等回購和利潤都站得住腳再擴大。到那時，大客戶要求降價，海馬才可能有底氣說不。", "beats": [], "cuts": []}], [{"text": "假設改組後，你是海馬的業務，今天客戶打來，想把那瓶沐浴乳換個香味，還想提早出貨。這種電話，做製造業的同學應該很熟悉。你會怎麼回？\n\n", "beats": [], "cuts": []}, {"text": "我會說，「我先跟廠裡確認，今天下午三點以前回您電話，好嗎？」接著請研發部評估改配方要重做哪些測試，生產部的採購查新香精何時到，生產主管查排程。", "beats": [[0, "三點前回電"], [3150, "研發"], [5450, "採購"], [7120, "生產"]], "cuts": [0, 30, 49, 63]}, {"text": "會耽誤其他客戶的訂單，就讓總經理裁決。\n\n到了三點，哪怕還有一項沒確認，我也要回電說清楚進度。交期等確認後再答應，", "beats": [[0, "急單"], [1180, "延誤他單"], [3990, "確認再答交期"]], "cuts": [0, 11, 47]}, {"text": "出貨要由負責品質的人看檢驗結果放行。原來答應哪天、後來改到哪天、為什麼改，都記在同一張訂單上。", "beats": [[0, "檢驗放行"], [2120, "留下改期紀錄"]], "cuts": [0, 18]}], [{"text": "還記得開場那瓶沐浴乳嗎？回到二〇〇六年底，謝董看上這家工廠，尤其看重那群掌握近半營收的行銷骨幹。換作我們，在簽約前還想做個小測試。\n\n", "beats": [], "cuts": []}, {"text": "請海馬挑一張最近改過交期的單，讓另一位同事接手。客戶最後要哪個配方？我們答應哪一天交？當初為什麼改？今天客戶再打來，他能不能接著談下去？\n\n要是每一題都得回頭找原來那位業務，我會先把筆放下。如果換了人，海馬還能準時交貨、品質過關，這筆生意有利潤，客戶也願意續單，前面說的三個條件又都查清楚了，這時候我才敢簽。\n\n", "beats": [[2800, "配方"], [4040, "承諾日"], [5160, "原因"], [6040, "接手測試"], [8200, "簽約"], [11250, "四問"]], "cuts": [24, 34, 43, 50, 70, 95]}, {"text": "說到底，客戶下一次打來，找的是那位業務，還是海馬？謝謝大家。", "beats": [[0, "底線"], [300, "客戶"], [1230, "業務還是海馬？"]], "cuts": [0, 4, 12]}]]</script><dialog id="theme-panel" aria-labelledby="look-title"><button class="close">關閉</button><h2 id="look-title">外觀</h2><div class="switch" role="tablist" aria-label="外觀設定"><button role="tab" id="color-tab" aria-selected="true" aria-controls="colors">配色</button><button role="tab" id="type-tab" aria-selected="false" tabindex="-1" aria-controls="faces">字型</button></div><div id="colors" role="tabpanel" aria-labelledby="color-tab"><p class="theme-help">選擇投影色系，切換後立即套用。</p><div class="theme-grid"><button class="theme-choice" data-theme-choice="A" aria-pressed="false"><span class="theme-swatches"><i style="background:#f7fafc"></i><i style="background:#102b4d"></i><i style="background:#0077d9"></i><i style="background:#e7eff5"></i></span><b>A · 靛藍</b><small>配色變體</small></button><button class="theme-choice" data-theme-choice="B" aria-pressed="false"><span class="theme-swatches"><i style="background:#fff8ee"></i><i style="background:#611b2c"></i><i style="background:#b52848"></i><i style="background:#f0dfd9"></i></span><b>B · 酒紅</b><small>配色變體</small></button><button class="theme-choice" data-theme-choice="C" aria-pressed="false"><span class="theme-swatches"><i style="background:#FAF5EE"></i><i style="background:#301E35"></i><i style="background:#C34C40"></i><i style="background:#EEB6AE"></i></span><b>C · 梅紫與珊瑚</b><small>原版配色</small></button><button class="theme-choice" data-theme-choice="D" aria-pressed="false"><span class="theme-swatches"><i style="background:#122843"></i><i style="background:#fffcf5"></i><i style="background:#d9bb80"></i><i style="background:#203b59"></i></span><b>D · 深藍</b><small>配色變體</small></button><button class="theme-choice" data-theme-choice="E" aria-pressed="false"><span class="theme-swatches"><i style="background:#fcfcf9"></i><i style="background:#232323"></i><i style="background:#245da9"></i><i style="background:#e8e8e3"></i></span><b>E · 炭灰</b><small>配色變體</small></button><button class="theme-choice" data-theme-choice="F" aria-pressed="true"><span class="theme-swatches"><i style="background:#FFF6F8"></i><i style="background:#493747"></i><i style="background:#F6BFD2"></i><i style="background:#AB365F"></i><i style="background:#286680"></i></span><b>F · 吉伊卡哇粉紅</b><small>新版預設</small></button><button class="theme-choice" data-theme-choice="G" aria-pressed="false"><span class="theme-swatches"><i style="background:#F3FAFF"></i><i style="background:#303C50"></i><i style="background:#B9DFF7"></i><i style="background:#28668C"></i><i style="background:#AC395E"></i></span><b>G · 小八貓粉藍</b><small>粉彩配色</small></button></div><button id="theme-reset">恢復預設 F · 吉伊卡哇粉紅</button></div><div id="faces" role="tabpanel" aria-labelledby="type-tab" hidden><p class="theme-help">即時預覽，自動記住設定。Zen Maru Gothic 缺字由 GenSenRounded2 TW 補上。</p><label class="type-row"><span><b>封面與各頁標題</b><small data-font-role="title">廈門海馬化妝品</small></span><select id="type-title" data-layer="title" aria-label="封面與各頁標題"><option value="sans">原版黑體</option><option value="zen">Zen Maru Gothic ＋ GenSenRounded2 TW</option><option value="round">GenSenRounded2 TW</option><option value="song">宋體 · Noto Serif TC</option></select></label><label class="type-row"><span><b>重點提問</b><small data-font-role="question">海馬能準時交貨嗎？</small></span><select id="type-question" data-layer="question" aria-label="重點提問"><option value="sans">原版黑體</option><option value="zen">Zen Maru Gothic ＋ GenSenRounded2 TW</option><option value="round">GenSenRounded2 TW</option><option value="song">宋體 · Noto Serif TC</option></select></label><label class="type-row"><span><b>內文</b><small data-font-role="body">先跟廠裡確認交期。</small></span><select id="type-body" data-layer="body" aria-label="內文"><option value="sans">原版黑體</option><option value="zen">Zen Maru Gothic ＋ GenSenRounded2 TW</option><option value="round">GenSenRounded2 TW</option><option value="song">宋體 · Noto Serif TC</option></select></label><label class="type-row"><span><b>圖表與數字</b><small data-font-role="chart">彩妝 −15.9%　OEM</small></span><select id="type-chart" data-layer="chart" aria-label="圖表與數字"><option value="sans">原版黑體</option><option value="zen">Zen Maru Gothic ＋ GenSenRounded2 TW</option><option value="round">GenSenRounded2 TW</option><option value="song">宋體 · Noto Serif TC</option></select></label><label class="type-row"><span><b>工具列與講稿</b><small data-font-role="ui">講稿練習　／　P06</small></span><select id="type-ui" data-layer="ui" aria-label="工具列與講稿"><option value="sans">原版黑體</option><option value="zen">Zen Maru Gothic ＋ GenSenRounded2 TW</option><option value="round">GenSenRounded2 TW</option><option value="song">宋體 · Noto Serif TC</option></select></label><button id="font-reset">恢復字型預設</button><details><summary>離線內嵌字型與授權</summary><pre>Zen Maru Gothic • Copyright 2021 The Zen Maru Gothic Authors (https://github.com/googlefonts/zen-marugothic)
 Noto Sans TC • (c) 2014-2021 Adobe (http://www.adobe.com/), with Reserved Font Name &#x27;Source&#x27;.
 Noto Serif TC • (c) 2017-2024 Adobe (http://www.adobe.com/).
 Copyright 2012 Google Inc. All Rights Reserved.
@@ -2687,5 +2814,166 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre></details></div></dialog><script type=
  $('#theme-reset').onclick=()=>theme('F')
  try{const saved=localStorage.getItem('hm13palette');if(/^[ABCDEFG]$/.test(saved))theme(saved)}catch{}
  window.addEventListener('hashchange',()=>{const o=deck._readHash();deck.goTo(o.slide,o.step)})
+})()
+</script><script>
+;(()=>{
+ const url='https://mgtr.cm.nsysu.edu.tw/Upload/Journal/153/M61bbe6f9d24ff/153_M61bbe6f9d24ff_Full.pdf'
+ const pages=['收購與訂單流失','產業概況與挑戰','高階主管會議','原組織與缺料','部門爭議與代工','訂單趨勢與研發','研發預算與討論題','策略與組織重設','組織圖與調整表','品牌與技術轉型','訂單成長與通路','成長與獲利討論題']
+ // Printed page and vertical reading position. The journal PDF starts on p. 655.
+ const refs=[
+  ['謝董為什麼要收購一家瀕臨倒閉的工廠？',[657,.16],[663,.68]],
+  ['海馬主要承接代工訂單，與終端消費者接觸有限。',[661,.58],[666,.09]],
+  ['口碑、經銷管道、行銷骨幹與三年流動資金。',[657,.26]],
+  ['接手首月，海外客戶因環保要求取消合作。',[657,.40]],
+  ['業務員私接訂單，部分客戶轉向同行，高階主管離職。',[657,.49]],
+  ['圖 3 列出三類產品的訂單增長率。',[662,.06],[661,.65]],
+  ['退單積料與產線缺料分見兩處。壓頭是課堂假設。',[659,.55],[660,.50]],
+  ['生產與採購各有說法。核對三個日期是本組建議。',[660,.49],[660,.25,'圖 2']],
+  ['交貨延誤牽動客戶、獎金與部門間的責任歸屬。',[660,.60],[661,.06]],
+  ['主管預期要被究責，謝董卻要討論公司未來。',[659,.38],[660,.06]],
+  ['財務部估算研發薪資。另見研發提案與代工現況。',[663,.16],[662,.50],[661,.59]],
+  ['預算只能先選一項是課堂假設。原文列出成本與風險。',[663,.22],[660,.49],[661,.58]],
+  ['第 1 題的收購背景。三項查核條件為本組建議。',[657,.19],[663,.67],[659,.06]],
+  ['第 2 題的低價競爭背景。降價一元是比較示例。',[660,.11],[663,.71],[657,.43]],
+  ['差異化聚焦與付費試做是本組提出的策略。',[661,.57],[660,.11],[662,.37],[663,.72]],
+  ['第 3 題的部門分工問題。產品協調者是本組提案。',[660,.49],[661,.06],[662,.54],[664,.04]],
+  ['圖 4 是改組後的架構，表 1 逐項說明部門調整。',[665,.04],[665,.39,'表 1'],[664,.25],[668,.06]],
+  ['無水工藝與認證見本頁下段。海外訂單及圖 5 接續在第 667 頁。',[666,.55],[667,.04],[666,.16,'飯店訂單']],
+  ['原文交代技術與接單時序，未單獨衡量改組的效果。',[666,.62],[667,.04],[665,.37],[668,.06]],
+  ['表 1 第 4 項為採購併入生產。壓頭交期與天數是假設。',[665,.49],[660,.50]],
+  ['三位產品經理統籌資訊。共用產線及排序規則是本組示例。',[665,.60],[665,.04,'圖 4']],
+  ['原文談代工依賴與自有品牌，未列兩者的實際利潤。',[661,.57],[664,.38],[666,.59],[667,.55],[668,.06]],
+  ['表 1 是新分工依據。換香味、插單與回電流程是本組演練。',[665,.37],[660,.49],[661,.06]],
+  ['從部門間的資訊落差回看交接。交接清單是本組建議。',[660,.52],[661,.06],[665,.59],[657,.48]]
+ ]
+ const passages=[[[19, 29], [74, 83]], [[62, 82], [9, 21]], [[29, 47]], [[52, 61]], [[62, 76]], [[9, 47], [82, 88]], [[66, 73], [68, 76]], [[68, 76], [41, 61]], [[76, 91], [9, 20]], [[42, 73], [15, 27]], [[18, 35], [67, 89], [62, 82]], [[24, 66], [68, 87], [62, 82]], [[19, 47], [74, 83], [9, 20]], [[15, 27], [83, 90], [52, 61]], [[62, 82], [15, 27], [49, 64], [83, 90]], [[68, 90], [9, 28], [67, 89], [9, 16]], [[9, 44], [52, 90], [33, 65], [16, 26]], [[70, 91], [9, 50], [20, 33]], [[78, 91], [9, 50], [52, 90], [16, 26]], [[68, 72], [68, 76]], [[83, 90], [9, 44]], [[62, 82], [44, 55], [70, 91], [78, 90], [16, 26]], [[52, 72], [68, 90], [9, 28]], [[68, 90], [9, 20], [83, 90], [62, 76]]]
+ const q=id=>document.getElementById('case-'+id), reader=q('reader'),btn=q('button'),nav=q('toc'),sc=q('scroll'),stack=q('stack'),picker=q('page'),zoom=q('zoom')
+ const mobile=matchMedia('(max-width:960px)')
+ const create=(tag,parent,text='')=>{const node=document.createElement(tag);node.textContent=text;parent.append(node);return node}
+ const entries=[]
+ let desktopMenu=true,anchor,focusBefore
+ function init(){
+  pages.forEach((name,i)=>{
+   const n=i+657
+   if(n===657||n===664)create('h3',nav,n===657?'A 案　收購與抉擇':'B 案　改組與成果')
+   const b=create('button',nav)
+   create('b',b,n);b.append(name);entries.push(b)
+   b.onclick=()=>go([n,0])
+   picker.add(new Option('第 '+n+' 頁',n))
+  })
+ }
+ function menu(on){
+  nav.hidden=!on;q('menu').setAttribute('aria-expanded',on)
+ }
+ function reveal(){
+  const b=entries[+picker.value-657]
+  if(!nav.hidden&&b&&(b.offsetTop<nav.scrollTop||b.offsetTop+b.offsetHeight>nav.scrollTop+nav.clientHeight))
+   nav.scrollTop=b.offsetTop-nav.clientHeight*.4
+ }
+ function position(y){
+  sc.scrollLeft=(sc.scrollWidth-sc.clientWidth)/2
+  sc.scrollTop=stack.clientHeight*y
+ }
+ function go([n,y],index=-1){
+  if(mobile.matches)menu(false)
+  picker.value=n
+  q('prev').disabled=n===657;q('next').disabled=n===668
+  q('heading').textContent=pages[n-657]
+  entries.forEach((b,j)=>j===n-657?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'))
+  reveal()
+  ;[...q('links').children].forEach((b,j)=>b.setAttribute('aria-current',j===index))
+  const link=q('url')
+  link.href=url+'#page='+(n-654)
+  link.textContent='原刊第 '+n+' 頁 ↗'
+  if(navigator.pdfViewerEnabled===false){
+   anchor=[n,y];stack.replaceChildren()
+   const msg=create('p',stack,'這個瀏覽器無法內嵌 PDF。請點上方「原刊第 '+n+' 頁」開啟原文，或在 PDF 中選第 '+(n-654)+' 頁。')
+   msg.style.padding='20px'
+   return
+  }
+  const mark=passages[deck.currentSlide][index]
+  stack.classList.toggle('marked',!!mark)
+  if(mark){
+   stack.style.setProperty('--first',mark[0]/100)
+   stack.style.setProperty('--lines',(mark[1]-mark[0])/100)
+   y=Math.max(0,(mark[0]-6)/100)
+  }
+  anchor=[n,y]
+  if(stack.dataset.page!==String(n)){
+   stack.replaceChildren()
+   const pdf=document.createElement('iframe')
+   pdf.tabIndex=-1;pdf.referrerPolicy='no-referrer'
+   pdf.title='置之死地而後生－海馬企業的重塑歷程　第 '+n+' 頁'
+   pdf.src=link.href+'&view=Fit&toolbar=0&navpanes=0'
+   stack.append(pdf);stack.dataset.page=n
+  }
+  position(y);sc.focus({preventScroll:true})
+ }
+ function showSources(){
+  const i=deck.currentSlide,[note,...links]=refs[i]
+  q('cites').querySelector('strong').textContent='簡報 P'+(i+1)
+  q('cites').querySelector('span').textContent=note
+  q('links').replaceChildren()
+  links.forEach(([n,y,caption],j)=>{
+   const b=create('button',q('links'),n+(caption?' '+caption:''))
+   b.title=pages[n-657]+'（PDF 第 '+(n-654)+' 頁）'
+   b.onclick=()=>locate(j)
+  })
+  locate(0)
+ }
+ function locate(j){go(refs[deck.currentSlide][j+1],j)}
+ function toggle(){
+  const on=reader.hidden
+  if(on){
+   if(deck._hasOpenOverlay())return
+   focusBefore=document.activeElement
+   if(!entries.length)init()
+   menu(!mobile.matches&&desktopMenu)
+  }
+  reader.hidden=!on
+  document.body.classList.toggle('read-case',on)
+  btn.setAttribute('aria-expanded',on)
+  for(const el of document.querySelectorAll('#toolbar button:not(#case-button),#notes,#launcher,.esm-viewport'))el.inert=on
+  deck._fitStage()
+  if(on)showSources()
+  else if(focusBefore?.isConnected)focusBefore.focus({preventScroll:true})
+  document.getElementById('tip').hidden=true
+ }
+ btn.onclick=toggle;q('back').onclick=toggle
+ q('origin').onclick=()=>locate(0)
+ q('menu').onclick=()=>{
+  const pos=sc.scrollTop/stack.clientHeight
+  menu(nav.hidden)
+  if(!mobile.matches){desktopMenu=!nav.hidden;position(pos)}
+  reveal()
+ }
+ q('prev').onclick=()=>go([+picker.value-1,0])
+ q('next').onclick=()=>go([+picker.value+1,0])
+ picker.onchange=()=>go([+picker.value,0])
+ zoom.onchange=()=>{
+  const y=sc.scrollTop/stack.clientHeight
+  stack.style.width=zoom.value==='fit'?'100%':(9.6*Number(zoom.value))+'px'
+  position(y);sc.focus({preventScroll:true})
+ }
+
+ sc.onclick=()=>{if(mobile.matches)menu(false)}
+ window.addEventListener('resize',()=>{if(!reader.hidden){menu(!mobile.matches&&desktopMenu);position(anchor[1]);deck._fitStage()}})
+ window.addEventListener('keydown',e=>{
+  if(e.isComposing||e.ctrlKey||e.metaKey||e.altKey)return
+  if(reader.hidden&&deck._hasOpenOverlay())return
+  if(e.key.toLowerCase()==='l'||(!reader.hidden&&e.key==='Escape')){
+   e.preventDefault();e.stopImmediatePropagation();if(!e.repeat)toggle();return
+  }
+  if(reader.hidden)return
+  e.stopImmediatePropagation()
+  if(e.target.tagName==='SELECT'||(e.target.closest('button')&&e.key===' '))return
+  const delta={ArrowUp:-70,ArrowDown:70,PageUp:-sc.clientHeight*.86,PageDown:sc.clientHeight*.86,' ':sc.clientHeight*.86*(e.shiftKey?-1:1),Home:-sc.scrollHeight,End:sc.scrollHeight}[e.key]
+  if(delta){e.preventDefault();sc.scrollTop+=delta}
+  if(['ArrowRight','ArrowLeft'].includes(e.key)){
+   e.preventDefault()
+   if(sc.scrollWidth>sc.clientWidth)sc.scrollLeft+=e.key==='ArrowRight'?80:-80
+   else q(e.key==='ArrowRight'?'next':'prev').click()
+  }
+ },true)
 })()
 </script></body></html>
