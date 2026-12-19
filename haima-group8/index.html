@@ -854,6 +854,79 @@ body{--book-w:clamp(750px,66vw,1100px)}
  #toolbar #case-home{order:-2;position:sticky;left:0;background:var(--paper,#fffcf8);z-index:2;box-shadow:0 0 0 3px var(--paper,#fffcf8)}
  #toolbar #case-button{left:45px}
 }
+</style><style>
+@media screen{
+ body.read-case{--book-w:calc(100vw - var(--gap) * 2);--rail:0px}
+ .read-case .esm-viewport{position:fixed!important;inset:var(--thumb-y) auto auto var(--thumb-x)!important;width:var(--thumb-w)!important;height:var(--thumb-h)!important;z-index:9;pointer-events:none;visibility:visible;border-radius:7px;box-shadow:0 1px 5px #33213920}
+ .read-case:not(.show-preview) .esm-viewport{visibility:hidden}
+ .read-case #toolbar button:is([data-jump],.index,#prev,.next):not(:disabled){opacity:1}
+ .read-case #toolbar #prev:disabled,.read-case #toolbar .next:disabled{opacity:.28}
+}
+#case-reader{left:var(--gap);right:var(--gap);width:auto}
+#case-reader header{gap:8px;padding:9px 12px}
+#case-heading{font-size:16px}
+#case-side{width:clamp(254px,23vw,322px);background:var(--paper,#fff9f5);border-right:1px solid var(--line);display:flex;flex-direction:column;flex:none;min-height:0}
+#case-side #case-toc{position:relative;inset:auto;min-height:0;flex:1;width:100%;padding:0 9px 8px;background:#ffffff8a;border:none;box-shadow:none}
+#case-toc h3{display:flex;align-items:center;gap:9px;position:sticky;top:0;z-index:1;margin:0 -9px 4px;padding:9px 14px 7px;background:var(--paper,#fffaf7);font-size:14px;letter-spacing:.025em;color:var(--ink);border-bottom:1px solid var(--line)}
+#case-toc h3 em{font:inherit;background:var(--wash);color:var(--live);width:26px;height:26px;display:grid;place-items:center;border-radius:50%}
+#case-toc h3 small{margin-left:auto;font-weight:500;font-size:12px;opacity:.76;letter-spacing:0}
+#case-toc button{padding:7px 10px;gap:8px;font-size:14px;min-height:34px}
+#case-toc button[aria-current=page]{background:color-mix(in srgb,var(--live) 13%,white);color:var(--live)}
+#case-toc b{font-size:12px;min-width:26px;font-variant-numeric:tabular-nums}
+#case-reader #case-preview{display:block;width:100%;background:none;border:0;border-radius:0;padding:8px 12px 12px;border-top:1px solid var(--line);text-align:left}
+#case-preview span{display:flex;justify-content:space-between;font-size:13px;margin-bottom:7px;color:var(--live)}
+#case-preview small{font-size:12px;font-weight:500}
+#case-frame{display:block;aspect-ratio:16/9;width:100%;border-radius:7px;background:#fff9}
+#case-reader #case-preview:hover #case-frame{outline:2px solid var(--live);outline-offset:2px}
+#case-cites{padding:8px 13px;gap:6px 10px}
+#case-cites strong{font-size:14px}
+#case-links{gap:5px}
+#case-links button{min-height:27px}
+#case-credit{padding:5px 13px}
+#case-related{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+#case-related button{font-size:12px;padding:2px 6px;min-height:23px;border-color:transparent;background:transparent;color:var(--live)}
+#case-related button[aria-current=true]{background:var(--wash);border-color:var(--line)}
+#case-picker select{max-width:182px;font-size:13px}
+#case-hint{font-size:12px;padding:7px 12px;text-align:center;border-bottom:1px solid var(--line);color:var(--ink)}
+#case-reader #case-page{min-width:0}
+@media(max-width:900px){
+ #case-side{position:absolute;inset:0 auto 0 0;z-index:2;width:min(285px,92%);box-shadow:6px 0 20px #23192a29}
+ #case-heading{font-size:14px}
+ #case-reader header{padding:6px;gap:5px}
+}
+@media(max-width:740px){
+ #case-cites{padding:6px 9px}
+ #case-credit{padding:4px 8px}
+ #case-cites span{font-size:12px}
+ #case-reader #case-page{max-width:145px}
+}
+@media(max-width:560px){
+ #case-reader header{grid-template-columns:auto 1fr auto}
+ #case-reader #case-picker{min-width:0;max-width:100%;width:100%}
+ #case-picker select{flex:1}
+}
+@media(max-height:600px){
+ #case-hint{display:none}
+ #case-frame{max-width:calc(40vh * 1.77778);margin:auto}
+ #case-reader #case-preview{padding:5px 10px 8px}
+ #case-preview span{margin-bottom:4px}
+}
+@media screen{
+ .read-case:not(.show-preview) .esm-viewport{display:none!important}
+ .read-case #toolbar button:is([data-jump],.index,#prev,.next):not(:disabled){opacity:1!important}
+ .read-case #toolbar .transport .page{color:var(--ink)}
+ .read-case #case-reader #case-menu[aria-expanded=true]{background:var(--wash);color:var(--live)}
+}
+#case-toc button{scroll-margin-block:54px 10px}
+#case-related{gap:1px}
+#case-links button{padding:0 8px}
+@media(max-width:740px){
+ #case-links{flex-wrap:nowrap;overflow-x:auto;width:100%;padding-bottom:2px}
+ #case-links button{flex:none}
+ #case-related{width:100%;flex-wrap:nowrap;overflow-x:auto}
+ #case-related button{flex:none}
+ #case-cites span{line-height:1.4}
+}
 </style></head><body class="pastel" data-theme="F"><div class="esm-viewport"><main class="esm-stage" id="stage"><section id="p1" class="slide artboard reverse" data-part="A" aria-label="第 1 頁　如果是你，會買下這家快倒的工廠嗎？" data-max-step="0"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" data-page="1" font-family="Noto Sans TC">
   <defs>
     <linearGradient id="p1g" x1="0" y1="0" x2="0" y2="1">
@@ -1777,18 +1850,22 @@ body{--book-w:clamp(750px,66vw,1100px)}
 <aside id="case-reader" aria-label="個案原文" hidden>
  <header>
   <button id="case-back" title="返回簡報（L 或 Esc）">↩ 返回簡報</button>
-  <button id="case-menu" aria-controls="case-toc" aria-expanded="true"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="1.5" y="2.5" width="17" height="15" rx="2"/><path d="M7 3v14"/></svg>目錄</button>
+  <button id="case-menu" aria-controls="case-side" aria-expanded="true"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="1.5" y="2.5" width="17" height="15" rx="2"/><path d="M7 3v14"/></svg>目錄</button>
   <strong id="case-heading"></strong>
   <div id="case-picker">
-   <button id="case-prev" aria-label="上一原頁">‹</button>
-   <select id="case-page" aria-label="選擇原頁"></select>
-   <button id="case-next" aria-label="下一原頁">›</button>
+   <button id="case-prev" aria-label="上一原頁" title="上一原頁">‹</button>
+   <select id="case-page" aria-label="按原文段落查找" title="原文順序"></select>
+   <button id="case-next" aria-label="下一原頁" title="下一原頁">›</button>
   </div>
   <select id="case-zoom" aria-label="原文縮放"><option value="fit">適應寬度</option><option value="100">100%</option><option value="125">125%</option><option value="150">150%</option><option value="200">200%</option></select>
   <button id="case-origin">本頁出處</button>
  </header>
  <div id="case-body">
-  <nav id="case-toc" aria-label="個案目錄"></nav>
+  <div id="case-side">
+   <div id="case-hint">← → 切換簡報　·　↑ ↓ 捲動原文</div>
+   <nav id="case-toc" aria-label="依主講人與簡報主題查找"></nav>
+   <button id="case-preview" title="回到這一頁簡報"><span><b></b><small>回到此頁 ↗</small></span><i id="case-frame"></i></button>
+  </div>
   <div id="case-book">
    <div id="case-cites"><strong></strong><div id="case-links"></div><span></span></div>
    <div id="case-credit">黃靜、李函俞（2021）《中山管理評論》<a target="_blank" rel="noopener noreferrer" id="case-url">開啟原刊 PDF ↗</a></div><div id="case-scroll" role="region" tabindex="0" aria-label="中山管理評論原文"><div id="case-stack"></div></div>
@@ -2326,7 +2403,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre></details></div></dialog><script type=
         requestAnimationFrame(() => { if (token === this.token) this._applyStep(nextEl, this.currentStep); });
       };
 
-      const exitMs = (this.reduced && this.reduced.matches) ? 0 : this.opts.exitMs;
+      const exitMs = (this.reduced && this.reduced.matches) || document.body.classList.contains('read-case') ? 0 : this.opts.exitMs;
       if (exitMs === 0) enter(); else this.exitTimer = setTimeout(enter, exitMs);
     }
 
@@ -2755,7 +2832,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre></details></div></dialog><script type=
    this.backCover=false
    if(s.classList.contains('settle')){void s.offsetWidth;s.classList.remove('settle')}
    s.querySelectorAll('[data-step]').forEach(x=>x.classList.toggle('settled',back||+x.dataset.step<eff))
-   const instant=back||this.isExpanded||red.matches||eff===old
+   const instant=back||this.isExpanded||red.matches||eff===old||document.body.classList.contains('read-case')
    s.querySelectorAll('[data-dim]').forEach(x=>{
     const dim=+x.dataset.dim===eff&&!this.isExpanded
     x.classList.toggle('quiet',dim&&!x.hasAttribute('data-return'))
@@ -2857,95 +2934,219 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre></details></div></dialog><script type=
  ]
  const passages=[[[19, 29], [74, 83]], [[62, 82], [9, 21]], [[29, 47]], [[52, 61]], [[62, 76]], [[9, 47], [82, 88]], [[66, 73], [68, 76]], [[68, 76], [41, 61]], [[76, 91], [9, 20]], [[42, 73], [15, 27]], [[18, 35], [67, 89], [62, 82]], [[24, 66], [68, 87], [62, 82]], [[19, 47], [74, 83], [9, 20]], [[15, 27], [83, 90], [52, 61]], [[62, 82], [15, 27], [49, 64], [83, 90]], [[68, 90], [9, 28], [67, 89], [9, 16]], [[9, 44], [52, 90], [33, 65], [16, 26]], [[70, 91], [9, 50], [20, 33]], [[78, 91], [9, 50], [52, 90], [16, 26]], [[68, 72], [68, 76]], [[83, 90], [9, 44]], [[62, 82], [44, 55], [70, 91], [78, 90], [16, 26]], [[52, 72], [68, 90], [9, 28]], [[68, 90], [9, 20], [83, 90], [62, 76]]]
  const q=id=>document.getElementById('case-'+id), reader=q('reader'),btn=q('button'),nav=q('toc'),sc=q('scroll'),stack=q('stack'),picker=q('page'),zoom=q('zoom')
- const mobile=matchMedia('(max-width:960px)')
- const create=(tag,parent,text='')=>{const node=document.createElement(tag);node.textContent=text;parent.append(node);return node}
- const entries=[]
- let desktopMenu=true,anchor,focusBefore
+ const online=typeof scans==='undefined', start=online?657:1
+ const compact=matchMedia('(max-width:900px)'), side=q('side'), view=document.querySelector('.esm-viewport')
+ const toolbar=document.getElementById('toolbar'),prev=toolbar.querySelector('#prev'),next=toolbar.querySelector('.next')
+ const people=[...toolbar.querySelectorAll('[data-jump]')].map(b=>b.textContent)
+ const groups=['收購前後的危機','交期與轉型抉擇','本組方案與實際改組','成果與管理追問']
+ const topics=['你會買下這家工廠嗎？','品牌背後的代工廠','收購看中的三項資源','首月為何失去訂單？','客戶跟人還是跟公司？','三類訂單連跌三年',
+ '倉庫有料，產線卻缺料','採購慢，還是通知晚？','遲交讓誰丟了客戶？','謝董召開主管會議','代工、研發與品牌','第一筆預算投在哪裡？',
+ '收購前要查的三件事','低價就有成本優勢嗎？','哪些客戶願意付費試做？','誰來跟完整張訂單？','改組後的組織圖','無水工藝與海外訂單',
+ '改組帶來多少成長？','採購併入生產就有效嗎？','三位產品經理搶產線','能定價就能賺錢嗎？','急單改配方怎麼接？','換人後怎麼交接？']
+ // The source picker follows the original document. Each sheet has a preferred slide.
+ const defaults=online?[1,2,10,8,2,6,11,17,17,18,18,19]:[1,2,10,8,2,11,13,17,17,18,18]
+ const sourceNames=[
+  ['收購決定','討論題 1'],['代工依賴','產品類別'],['原有資源'],['環保要求'],['私接訂單'],['訂單圖 3','訂單背景'],
+  ['退單積料','產線缺料'],['生產與採購','組織圖 2'],['交貨與獎金','部門爭議'],['主管會議','策略提問'],
+  ['研發薪資','技術來源','代工現況'],['成本風險','交期問題','品牌考量'],['收購背景','討論題 1','同業競爭'],
+  ['低價競爭','討論題 2','環保要求'],['代工困境','競爭壓力','品牌疑慮','討論題 2'],['分工問題','部門爭議','研發合作','討論題 3'],
+  ['組織圖 4','調整表 1','新策略','討論題 4'],['工藝與認證','訂單圖 5','飯店訂單'],['無水工藝','訂單圖 5','部門調整','討論題 4'],
+  ['採購併入生產','改組前缺料'],['產品經理','組織圖 4'],['代工依賴','品牌策略','海外訂單','通路','討論題 4'],
+  ['新分工','交貨爭議','市場與售後'],['交貨爭議','部門協作','產品經理','客戶流失']
+ ]
+ if(!online){
+  sourceNames[10]=['研發薪資','代工現況','技術部']
+  sourceNames[15]=['分工問題','研發合作','討論題 3']
+  sourceNames[18]=['無水工藝','部門調整','訂單圖 5','討論題 4']
+  sourceNames[21]=['代工依賴','品牌策略','海外訂單','通路與討論題']
+  sourceNames[22]=['新分工','產品部','交貨爭議']
+  sourceNames[23]=['交貨爭議','產品經理','客戶流失']
+ }
+ const related=document.createElement('div')
+ related.id='case-related';q('credit').prepend(related)
+ const num=i=>String(i+1).padStart(2,'0')
+ const create=(tag,parent,text='')=>{const b=document.createElement(tag);b.textContent=text;parent.append(b);return b}
+ const entries=[],sheets=[],savedControls=new Map()
+ let desktopMenu=true,focusBefore,entry,shown=-1,selected=-1,scrollTarget=null
+ const sources=i=>refs[i].slice(1)
+ const matches=n=>topics.map((_,i)=>i).filter(i=>sources(i).some(ref=>ref[0]===n))
  function init(){
-  pages.forEach((name,i)=>{
-   const n=i+657
-   if(n===657||n===664)create('h3',nav,n===657?'A 案　收購與抉擇':'B 案　改組與成果')
-   const b=create('button',nav)
-   create('b',b,n);b.append(name);entries.push(b)
-   b.onclick=()=>go([n,0])
-   picker.add(new Option('第 '+n+' 頁',n))
+  topics.forEach((name,i)=>{
+   if(i%6===0){
+    const g=i/6,h=create('h3',nav)
+    create('em',h,people[g]);h.append(groups[g]);create('small',h,(i+1)+'–'+(i+6))
+   }
+   const b=create('button',nav);b.dataset.slide=i+1
+   create('b',b,'P'+num(i));b.append(name)
+   b.onclick=()=>choose(i);entries.push(b)
+  })
+  pages.forEach((name,j)=>{
+   picker.add(new Option(name,j+start))
+   if(!online){
+    const f=create('figure',stack),img=create('img',f)
+    img.width=1488;img.height=2105;img.alt=name;img.decoding='async';img.src=scans[j]
+    sheets.push(f)
+   }
   })
  }
- function menu(on){
-  nav.hidden=!on;q('menu').setAttribute('aria-expanded',on)
+ function fitPreview(){
+  const r=q('frame').getBoundingClientRect(),body=document.body
+  const visible=!reader.hidden&&!side.hidden&&r.width>0
+  body.classList.toggle('show-preview',visible)
+  if(visible)for(const [k,x]of Object.entries({x:r.left,y:r.top,w:r.width,h:r.height}))body.style.setProperty('--thumb-'+k,x+'px')
+  deck._fitStage()
  }
  function reveal(){
-  const b=entries[+picker.value-657]
-  if(!nav.hidden&&b&&(b.offsetTop<nav.scrollTop||b.offsetTop+b.offsetHeight>nav.scrollTop+nav.clientHeight))
-   nav.scrollTop=b.offsetTop-nav.clientHeight*.4
+  if(side.hidden)return
+  const b=entries[deck.currentSlide]
+  if(!b)return
+  if(b.offsetTop<nav.scrollTop+51||b.offsetTop+b.offsetHeight>nav.scrollTop+nav.clientHeight-8)
+   nav.scrollTop=b.offsetTop-Math.max(55,nav.clientHeight*.34)
  }
- function position(y){
-  sc.scrollLeft=(sc.scrollWidth-sc.clientWidth)/2
-  sc.scrollTop=stack.clientHeight*y
+ function menu(on){
+  side.hidden=!on;q('menu').setAttribute('aria-expanded',on)
+  fitPreview();reveal()
  }
- function go([n,y],index=-1){
-  if(mobile.matches)menu(false)
-  picker.value=n
-  q('prev').disabled=n===657;q('next').disabled=n===668
-  q('heading').textContent=pages[n-657]
-  entries.forEach((b,j)=>j===n-657?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'))
-  reveal()
-  ;[...q('links').children].forEach((b,j)=>b.setAttribute('aria-current',j===index))
-  const link=q('url')
-  link.href=url+'#page='+(n-654)
-  link.textContent='原刊第 '+n+' 頁 ↗'
-  if(navigator.pdfViewerEnabled===false){
-   anchor=[n,y];stack.replaceChildren()
-   const msg=create('p',stack,'這個瀏覽器無法內嵌 PDF。請點上方「原刊第 '+n+' 頁」開啟原文，或在 PDF 中選第 '+(n-654)+' 頁。')
-   msg.style.padding='20px'
-   return
+ function updateControls(){
+  if(reader.hidden)return
+  const i=deck.currentSlide
+  prev.disabled=i===0;next.disabled=i===23
+  for(const [b,title]of [[prev,'上一張簡報　←'],[next,'下一張簡報　→'],[toolbar.querySelector('.index'),'簡報主題目錄　G']]){
+   b.dataset.help=title;b.setAttribute('aria-label',title)
   }
-  const mark=passages[deck.currentSlide][index]
-  stack.classList.toggle('marked',!!mark)
-  if(mark){
-   stack.style.setProperty('--first',mark[0]/100)
-   stack.style.setProperty('--lines',(mark[1]-mark[0])/100)
-   y=Math.max(0,(mark[0]-6)/100)
-  }
-  anchor=[n,y]
-  if(stack.dataset.page!==String(n)){
-   stack.replaceChildren()
-   const pdf=document.createElement('iframe')
-   pdf.tabIndex=-1;pdf.referrerPolicy='no-referrer'
-   pdf.title='置之死地而後生－海馬企業的重塑歷程　第 '+n+' 頁'
-   pdf.src=link.href+'&view=Fit&toolbar=0&navpanes=0'
-   stack.append(pdf);stack.dataset.page=n
-  }
-  position(y);sc.focus({preventScroll:true})
  }
- function showSources(){
-  const i=deck.currentSlide,[note,...links]=refs[i]
+ function syncSlide(i){
+  if(i!==deck.currentSlide){
+   const step=i===entry.currentSlide?entry.currentStep:deck._maxStep(deck.slides[i])
+   deck.goTo(i,step)
+  }
+  entries.forEach((b,j)=>i===j?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'))
+  q('preview').querySelector('b').textContent=people[Math.floor(i/6)]+'　P'+num(i)+' / 24'
+  q('heading').textContent='P'+num(i)+'　'+topics[i]
   q('cites').querySelector('strong').textContent='簡報 P'+(i+1)
-  q('cites').querySelector('span').textContent=note
-  q('links').replaceChildren()
-  links.forEach(([n,y,caption],j)=>{
-   const b=create('button',q('links'),n+(caption?' '+caption:''))
-   b.title=pages[n-657]+'（PDF 第 '+(n-654)+' 頁）'
-   b.onclick=()=>locate(j)
-  })
-  locate(0)
+  reveal();updateControls();requestAnimationFrame(updateControls)
  }
- function locate(j){go(refs[deck.currentSlide][j+1],j)}
+ function paint(n,idx){
+  const i=deck.currentSlide
+  shown=n;selected=idx;picker.value=n
+  q('prev').disabled=n===start;q('next').disabled=n===start+pages.length-1
+  const note=idx<0?'產業背景補充，供理解海馬的代工市場。':refs[i][0]
+  q('cites').querySelector('span').textContent=note
+  q('links').replaceChildren();q('links').scrollLeft=0
+  const links=sources(i)
+  if(links.length>1||idx<0)links.forEach((ref,j)=>{
+   const tag=sourceNames[i][j]
+   const b=create('button',q('links'),tag)
+   b.setAttribute('aria-current',j===idx);b.onclick=()=>choose(i,j)
+   if(j===idx&&b.getBoundingClientRect().right>q('links').getBoundingClientRect().right)q('links').scrollLeft=b.offsetLeft-q('links').offsetLeft
+  })
+  related.replaceChildren()
+  const same=matches(n)
+  if(same.length>1){
+   related.append('同頁簡報')
+   same.forEach(j=>{
+    const b=create('button',related,'P'+(j+1))
+    b.title=topics[j];b.setAttribute('aria-label','P'+(j+1)+' '+topics[j]);b.setAttribute('aria-current',i===j)
+    b.onclick=()=>choose(j,sources(j).findIndex(r=>r[0]===n))
+   })
+  }
+  related.hidden=same.length<2
+ }
+ function measure(){
+  const el=online?stack:sheets[shown-start]
+  return {top:online?0:el.offsetTop,height:el.offsetHeight}
+ }
+ function position(y,center=true){
+  const {top,height}=measure()
+  if(center)sc.scrollLeft=(sc.scrollWidth-sc.clientWidth)/2
+  sc.scrollTop=top+height*y
+  scrollTarget=sc.scrollTop
+ }
+ function positionNow(){
+  const {top,height}=measure()
+  return (sc.scrollTop-top)/height
+ }
+ function renderSource(n,index,scroll=true){
+  paint(n,index)
+  const i=deck.currentSlide
+  let y=0
+  if(online){
+   const link=q('url')
+   link.href=url+'#page='+(n-654);link.textContent='原刊第 '+n+' 頁 ↗'
+   if(navigator.pdfViewerEnabled===false){
+    stack.replaceChildren();create('p',stack,'請點上方原刊連結開啟 PDF，選擇第 '+(n-654)+' 頁。');return
+   }
+   const mark=passages[i][index]
+   stack.classList.toggle('marked',!!mark)
+   if(mark){
+    stack.style.setProperty('--first',mark[0]/100);stack.style.setProperty('--lines',(mark[1]-mark[0])/100)
+    y=Math.max(0,(mark[0]-6)/100)
+   }
+   if(stack.dataset.page!==String(n)){
+    const pdf=document.createElement('iframe')
+    pdf.tabIndex=-1;pdf.referrerPolicy='no-referrer';pdf.title=pages[n-start]+'　原刊第 '+n+' 頁'
+    pdf.src=link.href+'&view=Fit&toolbar=0&navpanes=0'
+    stack.replaceChildren(pdf);stack.dataset.page=n
+   }
+  }else{
+   sheets.forEach(s=>s.style.cssText='')
+   if(index>=0){
+    const [,from,end]=refs[i][index+1],style=sheets[n-start].style
+    style.setProperty('--from',from/10+'%');style.setProperty('--extent',(end-from)/10+'%')
+    y=Math.max(0,from/1000-.045)
+   }
+  }
+  if(scroll)position(y)
+ }
+ function choose(i,index=0){
+  if(i<0||i>23)return
+  if(compact.matches)menu(false)
+  syncSlide(i);renderSource(refs[i][index+1][0],index)
+  sc.focus({preventScroll:true})
+ }
+ function raw(n,scroll=true){
+  if(n<start||n>=start+pages.length)return
+  const i=defaults[n-start]-1,idx=sources(i).findIndex(r=>r[0]===n)
+  if(compact.matches&&scroll)menu(false)
+  syncSlide(i);renderSource(n,idx,scroll)
+  if(scroll)sc.focus({preventScroll:true})
+ }
+ if(!online)sc.onscroll=()=>{
+  if(reader.hidden||shown<0||Math.abs(sc.scrollTop-scrollTarget)<1)return
+  scrollTarget=-10
+  const y=sc.scrollTop+Math.min(sc.clientHeight*.32,200)
+  const j=sc.scrollTop+sc.clientHeight>=sc.scrollHeight-1?sheets.length-1:Math.max(0,sheets.findLastIndex(s=>s.offsetTop<=y))
+  if(j+start!==shown)raw(j+start,false)
+ }
+ function toggleMenu(){
+  const y=positionNow();menu(side.hidden)
+  if(!compact.matches){desktopMenu=!side.hidden;position(y)}
+ }
  function toggle(){
   const on=reader.hidden
   if(on){
    if(deck._hasOpenOverlay())return
-   focusBefore=document.activeElement
+   entry=deck.getState();focusBefore=document.activeElement
    if(!entries.length)init()
-   menu(!mobile.matches&&desktopMenu)
+   for(const b of toolbar.querySelectorAll('button'))savedControls.set(b,[b.dataset.help,b.getAttribute('aria-label')])
   }
   reader.hidden=!on
   document.body.classList.toggle('read-case',on)
+  for(const el of document.querySelectorAll('#toolbar button:not(#case-button,#case-home,[data-jump],.next,#prev,.index),#notes,#launcher,.esm-viewport'))el.inert=on
   btn.setAttribute('aria-expanded',on)
-  for(const el of document.querySelectorAll('#toolbar button:not(#case-button):not(#case-home),#notes,#launcher,.esm-viewport'))el.inert=on
-  deck._fitStage()
-  if(on)showSources()
-  else if(focusBefore?.isConnected)focusBefore.focus({preventScroll:true})
+  if(on){
+   menu(!compact.matches&&desktopMenu);choose(entry.currentSlide)
+  }else{
+   fitPreview()
+   for(const [b,[help,label]] of savedControls){
+    if(help)b.dataset.help=help
+    if(label)b.setAttribute('aria-label',label)
+   }
+   savedControls.clear()
+   const s=deck.slides[deck.currentSlide]
+   deck._updateHud(s,deck.currentStep,deck._maxStep(s))
+   if(focusBefore?.isConnected)focusBefore.focus({preventScroll:true})
+  }
   document.getElementById('tip').hidden=true
  }
  const home=q('home')
@@ -2955,41 +3156,53 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre></details></div></dialog><script type=
   home.blur();deck.goTo(0,0)
  }
  home.onkeydown=e=>{if(e.key===' '||e.key==='Enter')e.stopPropagation()}
- btn.onclick=toggle;q('back').onclick=toggle
- q('origin').onclick=()=>locate(0)
- q('menu').onclick=()=>{
-  const pos=sc.scrollTop/stack.clientHeight
-  menu(nav.hidden)
-  if(!mobile.matches){desktopMenu=!nav.hidden;position(pos)}
-  reveal()
- }
- q('prev').onclick=()=>go([+picker.value-1,0])
- q('next').onclick=()=>go([+picker.value+1,0])
- picker.onchange=()=>go([+picker.value,0])
+ toolbar.addEventListener('click',e=>{
+  if(reader.hidden)return
+  const b=e.target.closest('button')
+  if(!b||b===btn||b===home)return
+  e.stopPropagation();document.getElementById('tip').hidden=true
+  if(b.hasAttribute('data-jump'))choose(+b.dataset.jump)
+  else if(b===next||b===prev)choose(deck.currentSlide+(b===next?1:-1))
+  else if(b.matches('.index'))toggleMenu()
+ },true)
+ btn.onclick=toggle;q('back').onclick=toggle;q('preview').onclick=toggle
+ q('origin').onclick=()=>choose(deck.currentSlide)
+ q('menu').onclick=toggleMenu
+ q('prev').onclick=()=>raw(shown-1)
+ q('next').onclick=()=>raw(shown+1)
+ picker.onchange=()=>raw(+picker.value)
  zoom.onchange=()=>{
-  const y=sc.scrollTop/stack.clientHeight
+  const y=positionNow()
   stack.style.width=zoom.value==='fit'?'100%':(9.6*Number(zoom.value))+'px'
   position(y);sc.focus({preventScroll:true})
  }
-
- sc.onclick=()=>{if(mobile.matches)menu(false)}
- window.addEventListener('resize',()=>{if(!reader.hidden){menu(!mobile.matches&&desktopMenu);position(anchor[1]);deck._fitStage()}})
+ sc.onclick=()=>{if(compact.matches)menu(false)}
+ new ResizeObserver(()=>{if(!reader.hidden)fitPreview()}).observe(q('frame'))
+ window.addEventListener('resize',()=>{
+  if(reader.hidden)return
+  menu(!compact.matches&&desktopMenu)
+  renderSource(shown,selected)
+ })
+ window.addEventListener('hashchange',()=>{
+  if(!reader.hidden)choose(deck.currentSlide)
+ })
  window.addEventListener('keydown',e=>{
   if(e.isComposing||e.ctrlKey||e.metaKey||e.altKey)return
   if(reader.hidden&&deck._hasOpenOverlay())return
-  if(e.key.toLowerCase()==='l'||(!reader.hidden&&e.key==='Escape')){
+  const k=e.key.toLowerCase()
+  if(k==='l'||(!reader.hidden&&k==='escape')){
    e.preventDefault();e.stopImmediatePropagation();if(!e.repeat)toggle();return
   }
   if(reader.hidden)return
   e.stopImmediatePropagation()
-  if(e.target.tagName==='SELECT'||(e.target.closest('button')&&e.key===' '))return
-  const delta={ArrowUp:-70,ArrowDown:70,PageUp:-sc.clientHeight*.86,PageDown:sc.clientHeight*.86,' ':sc.clientHeight*.86*(e.shiftKey?-1:1),Home:-sc.scrollHeight,End:sc.scrollHeight}[e.key]
-  if(delta){e.preventDefault();sc.scrollTop+=delta}
-  if(['ArrowRight','ArrowLeft'].includes(e.key)){
-   e.preventDefault()
-   if(sc.scrollWidth>sc.clientWidth)sc.scrollLeft+=e.key==='ArrowRight'?80:-80
-   else q(e.key==='ArrowRight'?'next':'prev').click()
+  if(e.target.tagName==='SELECT'||(e.target.closest('button')&&k===' '))return
+  if(k==='g'){e.preventDefault();if(!e.repeat)toggleMenu();return}
+  if(/^[1-4]$/.test(k)){e.preventDefault();choose((+k-1)*6);return}
+  if(k==='arrowright'||k==='arrowleft'){
+   e.preventDefault();choose(deck.currentSlide+(k==='arrowright'?1:-1));return
   }
+  const delta={arrowup:-75,arrowdown:75,pageup:-sc.clientHeight*.85,pagedown:sc.clientHeight*.85,' ':sc.clientHeight*.85*(e.shiftKey?-1:1),home:-sc.scrollHeight,end:sc.scrollHeight}[k]
+  if(delta){e.preventDefault();sc.scrollTop+=delta}
  },true)
 })()
 </script></body></html>
