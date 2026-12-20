@@ -981,6 +981,13 @@ body{--book-w:clamp(750px,66vw,1100px)}
 }
 </style>
 <style>
+#hm-form{position:relative}
+#hm-entry #hm-wave{position:fixed;z-index:2;pointer-events:none;max-width:none;margin:0;transform-origin:top left}
+#hm-seahorse{display:block;position:absolute;left:50%;transform:translateX(-50%);padding:0;border:0;border-radius:38%;background:transparent;cursor:pointer;max-width:none}
+#hm-entry #hm-seahorse img,#hm-seahorse canvas{display:block;margin:0;width:100%;height:auto}
+#hm-seahorse:focus-visible{outline-offset:-3px}
+#hm-seahorse:is(:hover,:focus-visible)::after{content:'Ⅱ';position:absolute;right:11%;bottom:18%;color:#833452;background:#fff9fb;border:1px solid #ebadc3;border-radius:50%;width:26px;height:26px;font:bold 12px/26px sans-serif}
+#hm-seahorse[aria-pressed="true"]::after{content:'▶';position:absolute;right:11%;bottom:18%;color:#833452;background:#fff9fb;border:1px solid #ebadc3;border-radius:50%;width:26px;height:26px;font:bold 12px/26px sans-serif}
 body:has(#hm-entry){background:#fff1f4}
 #hm-entry{position:fixed;inset:0;isolation:isolate;display:grid;overflow:auto;overscroll-behavior:contain;
  background:radial-gradient(ellipse at 50% 30%,#fffdf9 0%,#fff3f3 50%,#ffe2ec 100%);
@@ -2144,10 +2151,97 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre></details></div></dialog><script type=
  }
  window.addEventListener('storage',e=>{if(e.key===key||e.key===null)syncEntry(true)})
  window.addEventListener('pageshow',e=>{if(e.persisted)syncEntry(true)})
+ let stopEntry
+function animateEntry(){
+ const entry=byId('hm-entry'),icon=form.querySelector('img'),reduce=matchMedia('(prefers-reduced-motion: reduce)')
+ const tall=innerWidth<600||innerWidth<innerHeight,variant=tall?'tall':'wide'
+ const [W,H,I,J]=tall?[375,667,309,226]:[1366,850,460,312]
+ const intro=new Image(),idle=new Image(),button=document.createElement('button')
+ intro.id='hm-wave';intro.alt=idle.alt='';intro.draggable=idle.draggable=false
+ button.type='button';button.id='hm-seahorse';button.setAttribute('aria-label','暫停海馬動畫');button.title='點一下暫停海馬動畫'
+ button.append(idle)
+ const life=new AbortController(),one=new AbortController()
+ const listen=(el,name,fn)=>el?.addEventListener(name,fn,{signal:life.signal,passive:true})
+ let gone=false,skipped=false,ready=false,shown=false,landed=false,timer,settle,watch
+ function layout(){
+   if(gone)return
+   const top=form.offsetTop+byId('hm-title').offsetTop-5
+   const scale=Math.min(1,(top-4)/J,(entry.clientWidth-4)/I)
+   button.style.width=I*scale+'px'
+   button.style.top=top-form.offsetTop-J*scale+'px'
+   if(landed){
+    intro.style.transition='transform .32s ease-out'
+    intro.style.transform='translate('+(entry.clientWidth-W*scale)/2+'px,'+(top-J*scale)+'px) scale('+scale+')'
+   }
+ }
+ function reveal(){
+   if(!ready||shown||gone)return
+   shown=true;form.append(button);icon.style.visibility='hidden';layout()
+ }
+ function skip(){
+   if(gone)return
+   skipped=true;one.abort();clearTimeout(timer);clearTimeout(settle);clearTimeout(watch)
+   intro.remove();intro.removeAttribute('src');reveal()
+ }
+ function stop(){
+   gone=true;one.abort();life.abort();clearTimeout(timer);clearTimeout(settle);clearTimeout(watch)
+   observer?.disconnect()
+   for(const el of [intro,idle])el.removeAttribute('src')
+   intro.remove();button.remove();icon.style.visibility=''
+ }
+ const observer=typeof ResizeObserver==='function'?new ResizeObserver(layout):null
+ observer?.observe(form)
+ button.onclick=()=>{
+   if(button.firstChild===idle){
+     const still=document.createElement('canvas')
+     still.width=I;still.height=J;still.getContext('2d').drawImage(idle,0,0)
+     button.replaceChildren(still);button.title='繼續播放海馬動畫';button.setAttribute('aria-pressed','true')
+   }else{
+     button.replaceChildren(idle);button.title='點一下暫停海馬動畫';button.setAttribute('aria-pressed','false')
+   }
+ }
+ for(const event of ['pointerdown','focusin','input','keydown','scroll'])listen(entry,event,skip)
+ const resize=()=>{skip();layout()}
+ listen(window,'resize',resize);listen(window.visualViewport,'resize',resize)
+ listen(document,'visibilitychange',()=>{if(document.hidden)skip()})
+ listen(reduce,'change',()=>{if(reduce.matches)stop()})
+ async function load(el,kind,signal){
+   const response=await fetch('./'+kind+'-'+variant+'-202.webp',{signal})
+   if(!response.ok)throw Error('image')
+   const blob=await response.blob()
+   if(signal.aborted)return
+   const src=URL.createObjectURL(blob)
+   try{el.src=src;await el.decode()}finally{URL.revokeObjectURL(src)}
+ }
+ async function arrive(){
+   if(document.hidden||form.contains(document.activeElement)||pass.value||entry.scrollTop||innerHeight<490){skip();return}
+   watch=setTimeout(skip,5000)
+   try{
+    await load(intro,'intro',one.signal)
+    if(gone||skipped)return
+    clearTimeout(watch)
+    const s=Math.max(entry.clientWidth/W,innerHeight/H)
+    intro.style.cssText='width:'+W+'px;height:'+H+'px;left:0;top:0;transform:translate('+(entry.clientWidth-W*s)/2+'px,'+(innerHeight-H*s)*.26+'px) scale('+s+')'
+    entry.append(intro)
+    settle=setTimeout(()=>{landed=true;layout()},2930)
+    timer=setTimeout(skip,3400)
+   }catch{skip()}
+ }
+ async function waitForIdle(){
+   try{
+    await load(idle,'idle',life.signal)
+    if(gone)return
+    ready=true;if(skipped)reveal()
+   }catch{if(!gone)button.remove()}
+ }
+ arrive();waitForIdle()
+ return stop
+}
  function enter(on,returning,passive=false){
    if(active)return
    active=true
    pass.value=''
+   stopEntry?.()
    byId('hm-entry').remove()
    const tpl=byId('hm-deck')
    tpl.replaceWith(tpl.content)
@@ -2193,6 +2287,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre></details></div></dialog><script type=
  byId('hm-submit').disabled=false
  byId('hm-submit').querySelector('span').textContent='進入簡報'
  syncEntry()
+ if(!active&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+   try{stopEntry=animateEntry()}catch{/* keep the static entry */}
+ }
  function startDeck(autoPlay){
 /*!
  * slide-motion ｜ motion-engine.js（通用版，不含任何個案內容）
