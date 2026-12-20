@@ -74,7 +74,26 @@ style.textContent=`
 #status88{position:absolute;right:32px;bottom:80px;max-width:620px;background:var(--card);color:var(--fg);padding:12px 18px;border-radius:12px;z-index:8}
 #status88:empty,#subtitles[hidden]{display:none!important}
 #timing{left:43%}
-.full-live .bar #subtitles[aria-pressed=true]{color:var(--accent);border-color:currentColor;background:var(--soft)}
+@media screen{
+ #controls88 #subtitles[role=switch]{gap:6px;background:transparent;color:var(--fg);border-color:var(--line);padding-inline:7px}
+ #subtitles .track{display:flex;align-items:center;justify-content:space-between;width:46px;height:24px;padding:0 4px 0 3px;box-sizing:border-box;background:#535f6b;color:white;border-radius:16px;font-size:14px;line-height:1;font-weight:700}
+ #subtitles .track:before{content:"";width:17px;height:17px;border-radius:50%;background:white}
+ #controls88 #subtitles[aria-checked=true]{border-color:var(--accent)}
+ #subtitles[aria-checked=true] .track{flex-direction:row-reverse;background:#0066a4;padding:0 3px 0 4px}
+ #controls88 #subtitles:hover{outline:1px solid var(--fg);outline-offset:1px}
+ #controls88 #subtitles:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+ #controls88:has(#timing:not([hidden])){gap:6px}
+ #S07[data-step] .kicker:after{content:attr(data-position);float:right;color:var(--muted);font-variant-numeric:tabular-nums}
+ #S07[data-step="1"] .ways{grid-template-columns:1fr}
+ #S07[data-step="1"] .ways>div:first-child{display:grid;grid-template-columns:1fr 1fr;column-gap:36px}
+ #S07[data-step="1"] .ways strong{grid-column:1 / -1;margin-bottom:16px}
+ #S07[data-step="1"] .ways>div:last-child,#S07[data-step="1"] .ask{display:none}
+ #S07[data-step="1"] .story:after{content:"實景換成 LED 街景，背景變了，演員仍要親自到場。";display:block;font-size:22px;font-weight:650;background:var(--soft);border-left:5px solid var(--blue);padding:13px 18px}
+ #S07[data-step="2"] .ways>div:last-child strong{border-color:var(--gold)}
+ #S07[data-step="2"] .ways>div:last-child b:after{margin-left:14px;color:var(--fg);font-weight:500;font-size:19px}
+ #S07[data-step="2"] .ways>div:last-child div:nth-of-type(1) b:after{content:"使用特定演員的肖像"}
+ #S07[data-step="2"] .ways>div:last-child div:nth-of-type(2) b:after{content:"不以特定演員為原型"}
+}
 #verse{margin:12px 0 0;text-align:center;color:var(--fg);font-size:30px;font-weight:600;line-height:52px;letter-spacing:1px;white-space:nowrap}
 #verse span{display:inline-block;position:relative;vertical-align:top}
 #verse span::after{content:attr(data-char);position:absolute;inset:0;color:#ffd473;clip-path:inset(0 var(--remain,100%) 0 0)}
@@ -139,14 +158,21 @@ const verse=document.createElement('div');
 verse.id='verse';
 const subtitles=document.createElement('button');
 subtitles.id='subtitles';
-subtitles.textContent='字幕';
-subtitles.setAttribute('aria-pressed','true');
-subtitles.title='顯示或隱藏心經字幕';
+subtitles.setAttribute('role','switch');
+subtitles.setAttribute('aria-label','心經字幕');
+subtitles.setAttribute('aria-controls','verse');
+subtitles.innerHTML='字幕<span class="track" aria-hidden="true"></span>';
+function setCaptions(enabled){
+ subtitles.setAttribute('aria-checked',String(enabled));
+ subtitles.querySelector('.track').textContent=enabled?'開':'關';
+ subtitles.title=enabled?'關閉心經字幕':'開啟心經字幕';
+}
+setCaptions(true);
 preview.before(subtitles);
 let verseFrame=0;
 function syncVerse(){
  const t=music.currentTime;
- const cue=stage && subtitles.getAttribute('aria-pressed')==='true'
+ const cue=stage && subtitles.getAttribute('aria-checked')==='true'
   && window.sutraCues?.find(([start,end])=>start<=t && t<end);
  if(!cue){if(verse.firstChild)verse.replaceChildren();return}
  const [,end,line,starts]=cue;
@@ -176,7 +202,7 @@ function drawVerse(){
 }
 music.addEventListener('playing',drawVerse);
 subtitles.onclick=()=>{
- subtitles.setAttribute('aria-pressed',String(subtitles.getAttribute('aria-pressed')!=='true'));
+ setCaptions(subtitles.getAttribute('aria-checked')!=='true');
  syncVerse();
 };
 music.addEventListener('seeked',syncVerse);
@@ -224,9 +250,22 @@ function syncFull(){
  label($('#fullscreen'),on?'Minimize':'Maximize',fallback?'退出投影':on?'退出全螢幕':'全螢幕','F');
  $('#fullscreen').setAttribute('aria-pressed',String(on));fold(on&&!stage);resize()
 }
+const waysSlide=$('#S07');
+function setWaysStep(step){
+ waysSlide.dataset.step=String(step);
+ waysSlide.querySelector('.kicker').dataset.position=step+' / 2';
+}
+function advance(direction){
+ if(slides[page]===waysSlide){
+  const step=Number(waysSlide.dataset.step)+direction;
+  if(step===1||step===2){setWaysStep(step);return}
+ }
+ show(page+direction);
+}
 function show(i){
  const next=Math.min(slides.length-1,Math.max(0,i));
  if(page===next)return;
+ if(slides[next]===waysSlide)setWaysStep(page>next?2:1);
  const was=stage;page=next;stage=times[slides[page].id]||null;reset();
  subtitles.hidden=!stage;
  if(stage){
@@ -276,7 +315,7 @@ const speech=(()=>{
   target.focus({preventScroll:true});
  }
  button.onclick=$('#speechClose').onclick=toggle;
- $('#speechPrev').onclick=()=>show(page-1);$('#speechNext').onclick=()=>show(page+1);
+ $('#speechPrev').onclick=()=>advance(-1);$('#speechNext').onclick=()=>advance(1);
  return {aside,update,toggle};
 })();
 
@@ -410,7 +449,7 @@ async function full(){
 }
 for(const k of ['fullscreenchange','webkitfullscreenchange'])document.addEventListener(k,syncFull);
 $('#fullscreen').onclick=full;$('#theme').onclick=theme;$('#fold').onclick=()=>fold(!bar.hidden);
-$('#prev').onclick=()=>show(page-1);$('#next').onclick=()=>show(page+1);
+$('#prev').onclick=()=>advance(-1);$('#next').onclick=()=>advance(1);
 tabs.forEach(t=>t.onclick=()=>show(slides.findIndex(s=>s.dataset.phase===t.dataset.phase)));
 document.addEventListener('keydown',e=>{
  if(appearance.handle(e))return;
@@ -419,8 +458,8 @@ document.addEventListener('keydown',e=>{
  if(e.metaKey||e.ctrlKey||e.altKey||e.repeat)return;
  const k=e.key.toLowerCase();
  if(k===' '&&e.target.closest('button,a'))return;
- if(['arrowright','arrowdown','pagedown','n',' '].includes(k)){e.preventDefault();show(page+1)}
- if(['arrowleft','arrowup','pageup','p'].includes(k)){e.preventDefault();show(page-1)}
+ if(['arrowright','arrowdown','pagedown','n',' '].includes(k)){e.preventDefault();advance(1)}
+ if(['arrowleft','arrowup','pageup','p'].includes(k)){e.preventDefault();advance(-1)}
  if(k==='l')theme();if(k==='f'||(k==='escape'&&fallback))full();
  if(k==='h')fold(!bar.hidden);if(k==='t')toggle();if(k==='r'&&stage)reset();
 });
