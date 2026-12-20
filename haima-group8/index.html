@@ -1016,7 +1016,18 @@ body:has(#hm-entry){background:#fff1f4}
 #hm-submit:enabled:hover{background:#912951}
 #hm-submit:disabled{background:#815c70;cursor:wait}
 #hm-submit:disabled svg,html.hm-revisit #hm-form{display:none}
-html.hm-revisit #hm-entry:after{content:"簡報載入中…";position:static;width:auto;height:auto;margin:auto;transform:none;background:transparent}
+html.hm-revisit #hm-entry:not(:has(#hm-welcome)):after{content:"簡報載入中…";position:static;width:auto;height:auto;margin:auto;transform:none;background:transparent}
+html.hm-revisit #hm-entry:has(#hm-welcome):after{display:none}
+#hm-welcome{position:absolute;inset:46% 0 auto;text-align:center;color:#61374a;pointer-events:none}
+#hm-welcome strong{display:block;font:700 clamp(30px,5vw,52px)/1.42 HaimaZen,HaimaRound,var(--esm-font-sans);letter-spacing:.07em}
+#hm-welcome span{color:#805a6d;font-size:clamp(14px,2vw,18px);letter-spacing:.045em}
+html.hm-revisit #hm-entry #hm-wave{inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 12%}
+#hm-entry:has(#hm-wave) #hm-welcome{animation:hm-reveal 3.4s both}
+@keyframes hm-reveal{0%,72%{opacity:0;transform:translateY(12px)}88%,100%{opacity:1;transform:none}}
+#hm-skip{position:absolute;z-index:3;right:max(14px,env(safe-area-inset-right));top:max(14px,env(safe-area-inset-top));border-radius:24px;background:#fffdfbec;color:#773b58;font:600 14px/1.4 var(--esm-font-sans);border:1px solid #edc3d2;min-height:42px;padding:8px 16px;cursor:pointer}
+#hm-skip:hover{background:white;border-color:#b84673}
+@media(min-aspect-ratio:2/1){#hm-welcome{top:58%}}
+@media(orientation:portrait) and (min-aspect-ratio:4/5){#hm-welcome{top:57%}}
 #hm-options{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:15px;margin-top:8px;border-top:1px solid #78435726}
 #hm-logout{font-size:14px;color:var(--live);border:1px solid currentColor;padding:6px 14px;border-radius:10px}
 @media(prefers-reduced-motion:no-preference){
@@ -2143,8 +2154,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre></details></div></dialog><script type=
    document.body.style.setProperty('display','none','important')
    location.reload()
  }
+ let replaying=false,cancelReplay
  function syncEntry(passive=false){
    const v=read()
+   if(replaying){if(!v)cancelReplay();return}
    if(!active){if(v)enter(v==='on',true,passive);return}
    if(v){byId('hm-next').checked=v==='on';remembered=true}
    else if(remembered)lock()
@@ -2152,6 +2165,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre></details></div></dialog><script type=
  window.addEventListener('storage',e=>{if(e.key===key||e.key===null)syncEntry(true)})
  window.addEventListener('pageshow',e=>{if(e.persisted)syncEntry(true)})
  let stopEntry
+ async function loadWaveAsset(el,kind,variant,signal){
+   const response=await fetch('./'+kind+'-'+variant+'-202.webp',{signal})
+   if(!response.ok)throw Error('image')
+   const blob=await response.blob()
+   if(signal.aborted)return
+   const src=URL.createObjectURL(blob)
+   try{el.src=src;await el.decode()}finally{URL.revokeObjectURL(src)}
+ }
 function animateEntry(){
  const entry=byId('hm-entry'),icon=form.querySelector('img'),reduce=matchMedia('(prefers-reduced-motion: reduce)')
  const tall=innerWidth<600||innerWidth<innerHeight,variant=tall?'tall':'wide'
@@ -2205,19 +2226,11 @@ function animateEntry(){
  listen(window,'resize',resize);listen(window.visualViewport,'resize',resize)
  listen(document,'visibilitychange',()=>{if(document.hidden)skip()})
  listen(reduce,'change',()=>{if(reduce.matches)stop()})
- async function load(el,kind,signal){
-   const response=await fetch('./'+kind+'-'+variant+'-202.webp',{signal})
-   if(!response.ok)throw Error('image')
-   const blob=await response.blob()
-   if(signal.aborted)return
-   const src=URL.createObjectURL(blob)
-   try{el.src=src;await el.decode()}finally{URL.revokeObjectURL(src)}
- }
  async function arrive(){
    if(document.hidden||form.contains(document.activeElement)||pass.value||entry.scrollTop||innerHeight<490){skip();return}
    watch=setTimeout(skip,5000)
    try{
-    await load(intro,'intro',one.signal)
+    await loadWaveAsset(intro,'intro',variant,one.signal)
     if(gone||skipped)return
     clearTimeout(watch)
     const s=Math.max(entry.clientWidth/W,innerHeight/H)
@@ -2229,7 +2242,7 @@ function animateEntry(){
  }
  async function waitForIdle(){
    try{
-    await load(idle,'idle',life.signal)
+    await loadWaveAsset(idle,'idle',variant,life.signal)
     if(gone)return
     ready=true;if(skipped)reveal()
    }catch{if(!gone)button.remove()}
@@ -2283,13 +2296,68 @@ function animateEntry(){
    error.textContent=value?'密語不對，請再試一次。':'請先輸入通關密語。'
    pass.setAttribute('aria-invalid','true');pass.focus();pass.select()
  })
- document.documentElement.classList.remove('hm-revisit')
- byId('hm-submit').disabled=false
- byId('hm-submit').querySelector('span').textContent='進入簡報'
- syncEntry()
- if(!active&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
-   try{stopEntry=animateEntry()}catch{/* keep the static entry */}
+ function startLogin(){
+   document.documentElement.classList.remove('hm-revisit')
+   byId('hm-submit').disabled=false
+   byId('hm-submit').querySelector('span').textContent='進入簡報'
+   if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+     try{stopEntry=animateEntry()}catch{/* keep the static entry */}
+   }
  }
+ function replayEntry(){
+   const entry=byId('hm-entry'),motion=matchMedia('(prefers-reduced-motion: reduce)')
+   const life=new AbortController(),signal=life.signal
+   const welcome=document.createElement('div'),skip=document.createElement('button'),wave=new Image()
+   let timer,started=false,deadline=0
+   replaying=true
+   document.documentElement.classList.add('hm-revisit')
+   welcome.id='hm-welcome'
+   welcome.innerHTML='<strong>海馬化妝品</strong><span>組織理論與管理議題 · 第 8 組</span>'
+   skip.id='hm-skip';skip.type='button';skip.textContent='略過動畫'
+   wave.id='hm-wave';wave.alt='';wave.draggable=false
+   entry.append(welcome,skip)
+   function finish(){
+     if(!replaying)return
+     replaying=false
+     clearTimeout(timer);life.abort()
+     wave.remove();wave.removeAttribute('src');welcome.remove();skip.remove()
+     document.documentElement.classList.remove('hm-revisit')
+     const latest=read()
+     if(latest)enter(latest==='on',true)
+     else startLogin()
+   }
+   cancelReplay=finish
+   skip.addEventListener('click',e=>{e.stopPropagation();finish()},{signal})
+   document.addEventListener('keydown',e=>{
+     if(!['Escape','Enter',' '].includes(e.key)||e.isComposing)return
+     e.preventDefault();e.stopImmediatePropagation();finish()
+   },{signal,capture:true})
+   motion.addEventListener('change',()=>{if(motion.matches)finish()},{signal})
+   async function play(){
+     if(document.hidden||signal.aborted||started)return
+     started=true
+     timer=setTimeout(finish,5000)
+     try{
+       const variant=innerWidth<600||innerWidth<innerHeight?'tall':'wide'
+       await loadWaveAsset(wave,'intro',variant,signal)
+       if(signal.aborted)return
+       clearTimeout(timer)
+       entry.append(wave)
+       deadline=performance.now()+3400
+       timer=setTimeout(finish,3400)
+     }catch{finish()}
+   }
+   document.addEventListener('visibilitychange',()=>{
+     if(document.hidden)return
+     if(deadline&&performance.now()>=deadline)finish()
+     else play()
+   },{signal})
+   if(motion.matches)finish()
+   else play()
+ }
+ if(read()){
+   try{replayEntry()}catch{if(replaying&&cancelReplay)cancelReplay();else syncEntry()}
+ }else startLogin()
  function startDeck(autoPlay){
 /*!
  * slide-motion ｜ motion-engine.js（通用版，不含任何個案內容）
