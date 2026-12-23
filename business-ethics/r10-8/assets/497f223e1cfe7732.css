@@ -1,0 +1,40 @@
+#handout{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:42px;padding:0 12px;border:1px solid var(--line);border-radius:12px;text-decoration:none;color:var(--fg);font-size:16px;font-weight:600;white-space:nowrap}
+#handout:hover,#handout:focus-visible{color:var(--accent);background:var(--soft)}
+.paperPrompt{display:none}
+@page{size:A4 portrait;margin:12mm 8mm}
+@media print{
+ html,body,.full-live .deck{width:auto!important;height:auto!important;overflow:visible!important;position:static!important;transform:none!important;margin:0!important;background:white!important;color:#181818!important;color-scheme:light!important}
+ html[data-theme]{--fg:#151515;--muted:#424242;--line:#bbb;--card:white;--bg:white;--blue:#333;--accent:#202020;--gold:#444;--soft:white}
+ body>*:not(.deck),.deck>*:not(section),section .task,section button,section video,section audio,#verse{display:none!important}
+ .full-live .deck section[id]{display:block!important;position:relative!important;inset:auto!important;width:1280px;height:855px;zoom:.57;break-inside:avoid;padding:54px 36px 30px!important;border-top:1px solid #999;overflow:visible!important}
+ .deck section:nth-of-type(2n){break-after:page}
+ .deck section:last-of-type{break-after:auto}
+ .deck section:after{content:attr(data-ref);position:absolute;right:36px;top:13px;color:#555;font-size:17px}
+ .deck section main{position:relative;height:100%;width:100%}
+ .deck section main *{box-shadow:none!important;text-shadow:none!important;background-color:transparent!important;background-image:none!important;color:#181818!important}
+ .deck section .kicker,.deck section small{color:#444!important}
+ .deck section .bottom{left:0!important;right:0!important;bottom:12px!important}
+ .deck section img{filter:grayscale(1) contrast(.72) brightness(1.35);opacity:.62}
+ .deck section figure figcaption{background:white!important}
+ .deck section .crowd i,.deck section .barbox i{background:#555!important;print-color-adjust:exact}
+ .deck section .crowd i.c0{background:#111!important}
+ .deck section .crowd i.c2{background:#777!important}
+ .deck section .crowd i.c3{background:#ccc!important}
+ .deck section a{text-decoration:underline!important;text-underline-offset:4px}
+ .deck section .paperPrompt{display:block;font-size:24px;line-height:1.7;border-left:1px solid #aaa;padding:24px 30px}
+ .paperPrompt div{height:64px;border-bottom:1px solid #aaa}
+}
+@media print{
+ .deck section .scene{height:393px;margin:24px 0}
+ .deck section .scene p,.deck section .town p,.deck section .new table,.deck section .duo .points,.deck section .brief{font-size:23px!important;line-height:1.55!important}
+ .deck section .new,.deck section .lead,.deck section .ask,.deck section .new .bottom{font-size:24px!important}
+ .deck section .new .lead{margin-bottom:24px}
+ .deck section .activity{height:435px;grid-template-columns:375px 1fr}
+ .deck section .branches>div{border-top:2px solid #aaa;border-radius:0}
+ .deck section .new td{padding:12px 13px}
+ .deck section .story strong{line-height:1.5}
+ .deck section .scene b{font-size:25px}
+ .deck section .f-photo figcaption{font-size:17px}
+ .deck section .ask{margin-top:25px}
+ .deck section .barbox .shortbar{width:63.4px}
+}
