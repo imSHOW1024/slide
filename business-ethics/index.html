@@ -1339,6 +1339,13 @@ h2{padding-bottom:10px;margin-bottom:-10px}
 .vend .pricetag [data-step=&quot;1&quot;].is-shown{transition-delay:240ms}
 .vend .amberline.is-shown{transition-delay:1080ms}
 .scopenext h2.human.is-shown{transition-delay:1050ms}
+@media screen{
+.scope.is-active:has(.scopenext.is-shown) :is(.scopefirst,.lensart){transition-delay:5s!important}
+.scope.is-active .scopenext.is-shown{transition-delay:5185ms!important}
+.scope.is-active .scopenext.is-shown h2:nth-of-type(1){transition-delay:5195ms!important}
+.scope.is-active .scopenext.is-shown h2:nth-of-type(2){transition-delay:5325ms!important}
+.scope.is-active .scopenext.is-shown h2.human{transition-delay:6050ms!important}
+}
 .titles.is-shown .posterrow figure:nth-child(2).is-shown{transition-delay:280ms}
 .titles.is-shown .posterrow figure:nth-child(3).is-shown{transition-delay:530ms}
 .titles .quiz.is-shown{transition-delay:990ms}
