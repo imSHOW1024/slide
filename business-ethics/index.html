@@ -2890,6 +2890,8 @@ style.textContent=`
 .presenting #controls88.compactTimer #timing{margin:0;gap:14px}
 .presenting #controls88.compactTimer #digits{font-size:34px;min-width:108px}
 #toggleTime .musicAction{display:none}
+#toggleTime .muteSlash{display:none}
+#timing:has(#musicSwitch[aria-pressed=true]) .muteSlash{display:inline}
 .presenting #controls88.compactTimer #timing #toggleTime{min-width:54px;width:54px;height:48px;gap:0;padding:0;background:transparent;color:var(--accent);font-size:0;border-radius:14px}
 .presenting #controls88.compactTimer #timing #toggleTime:hover{background:var(--soft)}
 .presenting #controls88.compactTimer #timing #toggleTime > :not(.musicAction),
@@ -3082,7 +3084,7 @@ function paint(){
  $('#timing').classList.toggle('soon',sec<=10);
  if(mode!==tag){mode=tag;cue();label($('#toggleTime'),deadline?'Pause':'Play',({pause:'暫停',again:'再開始',start:'開始',resume:'繼續'})[tag] ,'T');
  const action=deadline?'<path d="M32 20h3v10h-3zm6 0h3v10h-3z"/>':'<path d="M33 19v12l9-6z"/>';
- $('#toggleTime').insertAdjacentHTML('beforeend',`<svg class="musicAction" aria-hidden="true" viewBox="0 0 46 36" fill="currentColor"><path d="M10 8 28 4v20h-3V10l-12 2.7V27h-3z"/><ellipse cx="8" cy="27" rx="5.2" ry="4.1" transform="rotate(-18 8 27)"/><ellipse cx="23" cy="24" rx="5.2" ry="4.1" transform="rotate(-18 23 24)"/>${action}</svg>`);
+ $('#toggleTime').insertAdjacentHTML('beforeend',`<svg class="musicAction" aria-hidden="true" viewBox="0 0 46 36" fill="currentColor"><path d="M10 8 28 4v20h-3V10l-12 2.7V27h-3z"/><ellipse cx="8" cy="27" rx="5.2" ry="4.1" transform="rotate(-18 8 27)"/><ellipse cx="23" cy="24" rx="5.2" ry="4.1" transform="rotate(-18 23 24)"/><g class="muteSlash" fill="none" stroke-linecap="round"><path d="M3 4L29 32" stroke="var(--bg)" stroke-width="6"/><path d="M3 4L29 32" stroke="currentColor" stroke-width="3"/></g>${action}</svg>`);
  $('#toggleTime').title=$('#toggleTime').getAttribute('aria-label')+'倒數與配樂 (T)';
  }
 }
