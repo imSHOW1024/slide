@@ -1339,13 +1339,6 @@ h2{padding-bottom:10px;margin-bottom:-10px}
 .vend .pricetag [data-step=&quot;1&quot;].is-shown{transition-delay:240ms}
 .vend .amberline.is-shown{transition-delay:1080ms}
 .scopenext h2.human.is-shown{transition-delay:1050ms}
-@media screen{
-.scope.is-active:has(.scopenext.is-shown) :is(.scopefirst,.lensart){transition-delay:5s!important}
-.scope.is-active .scopenext.is-shown{transition-delay:5185ms!important}
-.scope.is-active .scopenext.is-shown h2:nth-of-type(1){transition-delay:5195ms!important}
-.scope.is-active .scopenext.is-shown h2:nth-of-type(2){transition-delay:5325ms!important}
-.scope.is-active .scopenext.is-shown h2.human{transition-delay:6050ms!important}
-}
 .titles.is-shown .posterrow figure:nth-child(2).is-shown{transition-delay:280ms}
 .titles.is-shown .posterrow figure:nth-child(3).is-shown{transition-delay:530ms}
 .titles .quiz.is-shown{transition-delay:990ms}
@@ -3152,10 +3145,27 @@ function introRefresh(){
  qButton.textContent=qaMode?'回主線':'備答';keycap(qButton,'Q');
  speech.update();
 }
+let p4Timer=null,p4Ready=0;
+function cancelP4(){
+ clearTimeout(p4Timer);p4Timer=null;p4Ready=0;
+}
+function waitP4(){
+ const end=performance.now()+5000;
+ function tick(){
+  if(page!==3||introStep!==0||qaMode){cancelP4();return}
+  const left=end-performance.now();
+  if(left<=0){turnIntro(1);p4Ready=performance.now()+1900;return}
+  $('#steps').textContent='三問倒數 '+Math.ceil(left/1000)+' 秒';
+  p4Timer=setTimeout(tick,Math.min(150,Math.ceil(left)));
+ }
+ tick();
+}
 function turnIntro(j){
+ cancelP4();
  introStep=Math.max(0,Math.min(introMax[page],j));introRefresh()
 }
 function qaToggle(){
+ cancelP4();
  const w=opening();if(!w.deck||stage||menu.open||library.open)return;
  qaMode=!qaMode;
  if(qaMode){iframe.hidden=false;deck.classList.add('showStart');w.deck._fitStage()}
@@ -3197,6 +3207,11 @@ function advance(direction){
   }
  }
  if(qaMode){showQA(opening().qIndex()+direction);return}
+ if(page===3){
+  if(p4Timer!==null){if(direction<0){cancelP4();introRefresh()}return}
+  if(direction>0&&introStep===0){waitP4();return}
+  if(direction>0&&performance.now()<p4Ready)return;
+ }
  if(page<7&&introStep+direction>=0&&introStep+direction<=introMax[page]){turnIntro(introStep+direction);return}
 
  const view=slides[page];
@@ -3209,6 +3224,7 @@ function advance(direction){
  show(slides[target]?.id==='S25'?target+direction:target,direction<0?(introMax[target]??-1):0);
 }
 function show(i,step=0){
+ cancelP4();
  if(qaMode)qaToggle();
  const next=Math.min(slides.length-1,Math.max(0,i));
  if(page===next){if(page<7)turnIntro(step);return}
