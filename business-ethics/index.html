@@ -3303,15 +3303,18 @@ const appearance=(()=>{
   document.body.append(panel);
   label(trigger,'Sun','外觀','L');
   trigger.setAttribute('aria-controls','look');trigger.setAttribute('aria-expanded','false');
-  const initial={family:'ethics',night:1,glass:false,density:45,font:'E'};
+  const initial={family:'ethics',night:1,glass:false,density:45,font:'E',fontRevision:1};
   let state={...initial};
   try{
     const stored=localStorage.getItem(key);
     const v=JSON.parse(stored??localStorage.getItem('business-ethics-look-v1'));
-    // The old version wrote F on load, even without a font selection.
-    if(!stored&&v?.font==='F')v.font='E';
     if(v&&families.includes(v.family)&&[0,1].includes(v.night)&&typeof v.glass==='boolean'&&Number.isInteger(v.density)&&v.density>=0&&v.density<=100)state=v;
   }catch{}
+  // Apply E once to older preferences, then respect later manual selections.
+  if(state.fontRevision!==initial.fontRevision){
+    state.font=initial.font;
+    state.fontRevision=initial.fontRevision;
+  }
   const pressed=(b,on)=>b.setAttribute('aria-pressed',String(on));
   function save(){try{localStorage.setItem(key,JSON.stringify(state))}catch{}}
   function density(value){
