@@ -2883,7 +2883,23 @@ style.textContent=`
 #controls88:has(#timing:not([hidden])) :is(#theme,#handout,#fullscreen,#speechButton,#resetTime,#previewBell,#prev,#next,#subtitles) kbd{display:none}
 #controls88 #musicSwitch[aria-pressed=true]{color:var(--gold);border-color:currentColor}
 #controls88 #stage{min-width:100px;text-align:center;white-space:nowrap}
-#controls88 #timing.guard #stage{color:var(--gold)}
+
+.presenting #controls88.compactTimer > :not(#timing):not(#timeTrack),
+.presenting #controls88.compactTimer :is(#stage,#resetTime,#musicSwitch){display:none!important}
+.presenting #controls88.compactTimer{justify-content:center;padding:0;border:0;background:transparent}
+.presenting #controls88.compactTimer #timing{margin:0;gap:14px}
+.presenting #controls88.compactTimer #digits{font-size:34px;min-width:108px}
+#toggleTime .musicAction{display:none}
+.presenting #controls88.compactTimer #timing #toggleTime{min-width:54px;width:54px;height:48px;gap:0;padding:0;background:transparent;color:var(--accent);font-size:0;border-radius:14px}
+.presenting #controls88.compactTimer #timing #toggleTime:hover{background:var(--soft)}
+.presenting #controls88.compactTimer #timing #toggleTime > :not(.musicAction),
+.presenting:has(#controls88.compactTimer) #fold kbd{display:none!important}
+.presenting #controls88.compactTimer #timing #toggleTime svg.musicAction{display:block;width:44px;height:36px;flex:none;stroke:none}
+.presenting #controls88.compactTimer #timing.soon #toggleTime{color:var(--gold)}
+.presenting:has(#controls88.compactTimer) #fold{opacity:.48;border:none;background:transparent}
+.presenting:has(#controls88.compactTimer) #fold:is(:hover,:focus-visible){opacity:1}
+
+
 
 @media screen{
  #controls88 #subtitles[role=switch]{gap:6px;background:transparent;color:var(--fg);border-color:var(--line);padding-inline:7px}
@@ -2987,7 +3003,7 @@ preview.before(subtitles);
 let verseFrame=0;
 function syncVerse(){
  const t=music.currentTime;
- const cue=stage && subtitles.getAttribute('aria-checked')==='true'
+ const cue=stage && (deadline || mode==="resume") && subtitles.getAttribute('aria-checked')==='true'
   && window.sutraCues?.find(([start,end])=>start<=t && t<end);
  if(!cue){if(verse.firstChild)verse.replaceChildren();return}
  const [,end,line,starts]=cue;
@@ -3023,7 +3039,7 @@ subtitles.onclick=()=>{
 music.addEventListener('seeked',syncVerse);
 music.addEventListener('pause',drawVerse);
 // Spotlight: keep the soundtrack clock running while muted. Bell uses its own context.
-let quiet=false,fadeFrame=0,failed=false,guardTimer=0;
+let quiet=false,fadeFrame=0,failed=false;
 const sound=document.createElement('button');
 sound.id='musicSwitch';
 $('#toggleTime').after(sound);
@@ -3047,14 +3063,7 @@ function fadeVolume(){
 }
 sound.onclick=()=>{quiet=!quiet;soundLabel();if(deadline)fadeVolume()};
 function cue(){
- $('#timing').classList.remove('guard');
- $('#stage').textContent=({start:'→ 開始',pause:'計時中',resume:'→ 續／← 結束',again:'結束 → 翻頁'})[mode]||'';
-}
-function guard(){
- clearTimeout(guardTimer);
- $('#stage').textContent='T 暫停';
- $('#timing').classList.add('guard');
- guardTimer=setTimeout(cue,1400);
+ $('#stage').textContent=({start:'準備',pause:'計時中',resume:'已暫停',again:'時間到'})[mode]||'';
 }
 function stopMusic(){
  cancelAnimationFrame(fadeFrame);
@@ -3071,7 +3080,11 @@ function paint(){
  if($('#digits').textContent!==clock)$('#digits').textContent=clock;
  $('#timeTrack').style.width=100*left/(stage[0]*1000)+'%';
  $('#timing').classList.toggle('soon',sec<=10);
- if(mode!==tag){mode=tag;cue();label($('#toggleTime'),deadline?'Pause':'Play',({pause:'暫停',again:'再開始',start:'開始',resume:'繼續'})[tag],'T')}
+ if(mode!==tag){mode=tag;cue();label($('#toggleTime'),deadline?'Pause':'Play',({pause:'暫停',again:'再開始',start:'開始',resume:'繼續'})[tag] ,'T');
+ const action=deadline?'<path d="M32 20h3v10h-3zm6 0h3v10h-3z"/>':'<path d="M33 19v12l9-6z"/>';
+ $('#toggleTime').insertAdjacentHTML('beforeend',`<svg class="musicAction" aria-hidden="true" viewBox="0 0 46 36" fill="currentColor"><path d="M10 8 28 4v20h-3V10l-12 2.7V27h-3z"/><ellipse cx="8" cy="27" rx="5.2" ry="4.1" transform="rotate(-18 8 27)"/><ellipse cx="23" cy="24" rx="5.2" ry="4.1" transform="rotate(-18 23 24)"/>${action}</svg>`);
+ $('#toggleTime').title=$('#toggleTime').getAttribute('aria-label')+'倒數與配樂 (T)';
+ }
 }
 function reset(){failed=false;soundLabel();stopMusic();deadline=0;left=stage?stage[0]*1000:0;$('#timing').hidden=!stage;$('#timeTrack').style.width='0';mode='';paint()}
 function toggle(){
@@ -3093,14 +3106,16 @@ function toggle(){
 $('#toggleTime').onclick=toggle;$('#resetTime').onclick=reset;
 setInterval(()=>{if(deadline)paint()},125);
 function fold(hidden){
- bar.hidden=hidden;const b=$('#fold');b.setAttribute('aria-expanded',String(!hidden));
+ const compact=!!(hidden&&stage&&isFull());
+ bar.classList.toggle('compactTimer',compact);
+ bar.hidden=hidden&&!compact;const b=$('#fold');b.setAttribute('aria-expanded',String(!hidden));
  label(b,hidden?'PanelBottomOpen':'PanelBottomClose',hidden?'展開工具列':'收合工具列','H',true)
 }
 function isFull(){return !!(document.fullscreenElement||document.webkitFullscreenElement||fallback)}
 function syncFull(){
  const on=isFull();deck.classList.toggle('presenting',on);
  label($('#fullscreen'),on?'Minimize':'Maximize',fallback?'退出投影':on?'退出全螢幕':'全螢幕','F');
- $('#fullscreen').setAttribute('aria-pressed',String(on));fold(on&&!stage);resize()
+ $('#fullscreen').setAttribute('aria-pressed',String(on));fold(on);resize()
 }
 // S10 uses the existing slide router. Both counters read the eased progress of their own bar.
 const peaks=(()=>{
@@ -3218,13 +3233,6 @@ deck.addEventListener('click',e=>{
 });
 
 function advance(direction){
- if(stage&&!qaMode){
-  if(deadline){fold(false);guard();return}
-  if(direction>0&&left>0){toggle();return}
-  if(direction<0&&mode==='resume'){
-   stopMusic();left=0;paint();return
-  }
- }
  if(qaMode){showQA(opening().qIndex()+direction);return}
  if(page<7&&introStep+direction>=0&&introStep+direction<=introMax[page]){turnIntro(introStep+direction);return}
 
@@ -3251,7 +3259,7 @@ function show(i,step=0){
  subtitles.hidden=!stage;
  if(stage){
   slides[page].querySelector(stage===times.S17?'.estimate .bottom':'.activity').after(verse);
-  fold(false);
+  fold(isFull());
  }else if(was){verse.remove();fold(isFull())}
  slides.forEach((s,n)=>s.hidden=n!==page);
  if(slides[page]===peaks.slide)peaks.play();
@@ -3479,7 +3487,7 @@ async function full(){
  }catch{if(!isFull()){fallback=true;syncFull();$('#status88').textContent='瀏覽器未允許全螢幕，已切換精簡投影。按 F 返回。';setTimeout(()=>$('#status88').textContent='',4200)}}
 }
 for(const k of ['fullscreenchange','webkitfullscreenchange'])document.addEventListener(k,syncFull);
-$('#fullscreen').onclick=full;$('#theme').onclick=theme;$('#fold').onclick=()=>fold(!bar.hidden);
+$('#fullscreen').onclick=full;$('#theme').onclick=theme;$('#fold').onclick=()=>fold($('#fold').getAttribute('aria-expanded')==='true');
 $('#prev').onclick=()=>advance(-1);$('#next').onclick=()=>advance(1);
 tabs.forEach(t=>t.onclick=()=>show(slides.findIndex(s=>s.dataset.phase===t.dataset.phase)));
 const menu=$('#overview'),library=$('#bibliography'),counter=$('#counter');
